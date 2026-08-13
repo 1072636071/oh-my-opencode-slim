@@ -1,8 +1,8 @@
 <div align="center">
   <a href="https://github.com/alvinunreal/oh-my-opencode-slim/stargazers">
-    <img src="img/v2.webp" alt="oh-my-opencode-slim V2 Release" style="border-radius: 10px;">
+    <img src="img/v2.webp" alt="omos-jx V2 Release" style="border-radius: 10px;">
   </a>
-  <h3>✨ oh-my-opencode-slim ✨</h3>
+  <h3>✨ omos-jx ✨</h3>
 
   <p><i>코드의 여명에서 일곱 신성한 존재가 나타났습니다. 각자는 불멸의 장인으로서,<br>당신의 명령을 기다리며 혼돈에서 질서를 빚고 한때 불가능하다고 여겨졌던 것을 만들어냅니다.</i></p>
 
@@ -24,7 +24,7 @@
 
 ## 이 플러그인은 무엇인가요
 
-oh-my-opencode-slim은 OpenCode용 에이전트 오케스트레이션 플러그인입니다. 코드베이스 정찰, 최신 문서 조회, 아키텍처 리뷰, UI 작업, 잘 정의된 범위의 구현 작업까지 처리하는 전문 에이전트 팀이 내장되어 있으며, 모두 하나의 오케스트레이터 아래에서 동작합니다.
+omos-jx은 OpenCode용 에이전트 오케스트레이션 플러그인입니다. 코드베이스 정찰, 최신 문서 조회, 아키텍처 리뷰, UI 작업, 잘 정의된 범위의 구현 작업까지 처리하는 전문 에이전트 팀이 내장되어 있으며, 모두 하나의 오케스트레이터 아래에서 동작합니다.
 
 핵심 아이디어는 간단합니다. 하나의 모델이 모든 작업을 처리하도록 강제하는 대신, 각 작업에 가장 적합한 에이전트로 라우팅하여 **품질, 속도, 비용**의 균형을 맞춥니다. Orchestrator는 작업 그래프를 계획하고, 전문 에이전트를 백그라운드 작업으로 배치하며, 계속 진행하기 전에 결과를 조정합니다.
 
@@ -91,21 +91,21 @@ oh-my-opencode-slim은 OpenCode용 에이전트 오케스트레이션 플러그�
 
 
 ```
-Install and configure oh-my-opencode-slim: https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/refs/heads/master/README.md
+Install and configure omos-jx: https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/refs/heads/master/README.md
 ```
 
 
 ### 수동 설치
 
 ```bash
-bunx oh-my-opencode-slim@latest install
+bunx omos-jx@latest install
 ```
 
 배포된 CLI는 Node.js 호환 번들이므로 Bun이 설치되어 있지 않다면 `npx`도
 사용할 수 있습니다:
 
 ```bash
-npx oh-my-opencode-slim@latest install
+npx omos-jx@latest install
 ```
 
 ### Master 브랜치에서 실행하기
@@ -114,8 +114,8 @@ npx oh-my-opencode-slim@latest install
 방식을 사용하세요:
 
 ```bash
-git clone https://github.com/alvinunreal/oh-my-opencode-slim.git ~/repos/oh-my-opencode-slim
-cd ~/repos/oh-my-opencode-slim
+git clone https://github.com/alvinunreal/oh-my-opencode-slim.git ~/repos/omos-jx
+cd ~/repos/omos-jx
 bun install
 bun run build
 bun dist/cli/index.js install
@@ -126,7 +126,7 @@ bun dist/cli/index.js install
 나중에 업데이트하려면:
 
 ```bash
-cd ~/repos/oh-my-opencode-slim
+cd ~/repos/omos-jx
 git pull
 bun install
 bun run build
@@ -139,7 +139,7 @@ bun run build
 > [!TIP]
 > 모델과 에이전트는 자신의 워크플로에 맞게 자유롭게 조정하세요. 기본 프리셋은 시작점일 뿐이며, 이 플러그인은 깊은 유연성과 커스터마이징을 제공하도록 설계되었습니다.
 
-설치 중 OpenCode Go를 활성화하려면 `bunx oh-my-opencode-slim@latest install --preset=opencode-go`를 실행하거나, 설치 후 `~/.config/opencode/oh-my-opencode-slim.json`에서 기본 프리셋 이름을 변경하세요.
+설치 중 OpenCode Go를 활성화하려면 `bunx omos-jx@latest install --preset=opencode-go`를 실행하거나, 설치 후 `~/.config/opencode/omos-jx.json`에서 기본 프리셋 이름을 변경하세요.
 
 그 다음:
 
@@ -153,7 +153,7 @@ bun run build
    ```bash
    opencode models --refresh
    ```
-3. **플러그인 설정 파일**을 `~/.config/opencode/oh-my-opencode-slim.json`에서 엽니다.
+3. **플러그인 설정 파일**을 `~/.config/opencode/omos-jx.json`에서 엽니다.
 
 4. **각 에이전트에 사용할 모델을 업데이트합니다**
 
@@ -167,7 +167,7 @@ bun run build
 
 ```jsonc
 {
-  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "$schema": "https://unpkg.com/omos-jx@latest/omos-jx.schema.json",
   "preset": "openai",
   "presets": {
     "openai": {
@@ -584,7 +584,7 @@ ping all agents
 
 > [!TIP]
 > 로컬에서 수정한 번들 스킬을 폐기하고 패키지 업데이트를 적용하려면
-> `bunx oh-my-opencode-slim install --skills=force`를 실행하세요. 이 명령은
+> `bunx omos-jx install --skills=force`를 실행하세요. 이 명령은
 > 설치된 번들 스킬을 패키지 버전으로 의도적으로 교체합니다.
 
 | 스킬 | 용도 | 기본 에이전트 | 호출 방법 |
@@ -596,10 +596,10 @@ ping all agents
 | <img src="img/skills/worktrees.webp" width="120" alt="Worktrees artifact"><br>[`worktrees`](src/skills/worktrees/SKILL.md) | 고위험 또는 병렬 작업을 위한 안전하고 격리된 코딩 레인으로 Git worktree 사용 | `orchestrator` | `work in a worktree` |
 | <img src="img/skills/clonedeps.webp" width="120" alt="Clonedeps artifact"><br>[`clonedeps`](src/skills/clonedeps/SKILL.md) | 에이전트가 라이브러리 내부를 검사하도록 의존성 소스를 로컬에 복제 | `orchestrator` | `clone dependencies` |
 | <img src="img/skills/reflect.webp" width="120" alt="Reflect artifact"><br>[`reflect`](src/skills/reflect/SKILL.md) | 반복되는 워크플로 마찰을 재사용 가능한 스킬, 에이전트 또는 설정으로 전환 | `orchestrator` | `/reflect` |
-| <img src="img/skills/oh-my-opencode-slim.webp" width="120" alt="oh-my-opencode-slim artifact"><br>[`oh-my-opencode-slim`](src/skills/oh-my-opencode-slim/SKILL.md) | 플러그인 설정 자체를 안전하게 구성하고 개선 | `orchestrator` | 설정 조정을 요청 |
+| <img src="img/skills/omos-jx.webp" width="120" alt="omos-jx artifact"><br>[`omos-jx`](src/skills/omos-jx/SKILL.md) | 플러그인 설정 자체를 안전하게 구성하고 개선 | `orchestrator` | 설정 조정을 요청 |
 
 스킬 할당은 권한 부여입니다. 에이전트는 부여받은 스킬만 활성화할 수 있습니다.
-`~/.config/opencode/oh-my-opencode-slim.json`의 에이전트별 `skills` 배열로
+`~/.config/opencode/omos-jx.json`의 에이전트별 `skills` 배열로
 구성합니다. 명시적 목록, 전체 허용을 위한 `"*"`, 특정 스킬 거부를 위한
 `"!skill-name"`을 사용할 수 있습니다.
 
@@ -625,7 +625,7 @@ ping all agents
 자동화에서는 다음과 같이 명시적으로 활성화하세요.
 
 ```bash
-bunx oh-my-opencode-slim@latest install --companion=yes
+bunx omos-jx@latest install --companion=yes
 ```
 
 설정, 위치, 크기, 설치 세부 사항은 **[Companion](docs/companion.md)** 을 참고하세요.
@@ -662,7 +662,7 @@ bunx oh-my-opencode-slim@latest install --companion=yes
 | **[Project Customization](docs/project-local-customization.md)** | 저장소별 커스텀 에이전트, 프롬프트 오버라이드, 에이전트별 스킬 및 우선순위 |
 | **[Background Orchestration](docs/background-orchestration.md)** | 네이티브 백그라운드 서브에이전트를 기반으로 한 스케줄러 우선 Orchestrator 모델 |
 | **[Maintainer Guide](docs/maintainers.md)** | 이슈 트리아지 규칙, 라벨 의미, 지원 라우팅, 저장소 유지보수 워크플로우 |
-| **[Skills](docs/skills.md)** | `simplify`, `codemap`, `clonedeps`, `deepwork`, `verification-planning`, `reflect`, `worktrees`, `oh-my-opencode-slim` 등 번들된 스킬 |
+| **[Skills](docs/skills.md)** | `simplify`, `codemap`, `clonedeps`, `deepwork`, `verification-planning`, `reflect`, `worktrees`, `omos-jx` 등 번들된 스킬 |
 | **[MCPs](docs/mcps.md)** | `context7`, `gh_grep` 및 에이전트별 MCP 권한 동작 방식 |
 | **[Tools](docs/tools.md)** | `webfetch`, LSP 도구, 코드 검색, 포매터 등 내장 도구 기능 |
 

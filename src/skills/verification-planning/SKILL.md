@@ -1,111 +1,72 @@
 ---
 name: verification-planning
-description: Verification planning for non-trivial coding work. Use before implementing a feature, bug fix, refactor, cross-system change, or high-confidence behavior change that needs a credible project-specific evidence path.
+description: 针对非平凡编码工作的验证规划。在实现某个功能、bug 修复、重构、跨系统改动或高置信度行为变更之前使用，这类改动需要一个可信的、项目专属的证据路径（evidence path）。英文触发词：verification planning, evidence path
 ---
 
-# Verification Planning
+# 验证规划（Verification Planning）
 
-## Build an evidence path
+## 构建证据路径
 
-Before changing a non-trivial system, build an **evidence path**: a
-project-specific route from the claim being made to evidence that can establish,
-limit, or refute it.
+在改动一个非平凡系统之前，构建一条**证据路径（evidence path）**：一条从所提出的论断通往能够确立、限制或推翻该论断的证据的、项目专属的路径。
 
-The purpose is not to select a familiar technique. The purpose is to decide how
-this system can reveal the truth of this particular change.
+目的不是挑选一种熟悉的技术。目的是决定这个系统如何能揭示这一特定改动的真相。
 
-## 1. Frame the claim
+## 1. 框定论断
 
-State the behavior that needs to become true and the conditions that could make
-a confident conclusion wrong.
+陈述需要变为成立的行为，以及可能使一个自信的结论出错的条件。
 
-Consider what must change, what must remain true, where the behavior crosses a
-boundary, and which failure would matter most.
+思考：什么必须改变、什么必须保持成立、该行为在哪里跨越边界，以及哪一种失败最要紧。
 
-**Complete when:** the claim, its meaningful uncertainty, and its important
-failure modes are concrete enough to investigate.
+**完成条件：** 论断、其有意义的确定性以及其重要的失败模式已经足够具体，可以进行调查。
 
-## 2. Design the evidence path
+## 2. 设计证据路径
 
-Derive possible evidence paths from the system itself: its controllable inputs,
-observable effects, state transitions, invariants, boundaries, artifacts, and
-ability to repeat or reverse a scenario.
+从系统本身推导可能的证据路径：其可控输入、可观察效果、状态转换、不变量、边界、产物，以及重复或逆转一个场景的能力。
 
-Generate alternatives before choosing. Prefer the path that produces a
-trustworthy conclusion with proportionate cost, safety, and effort.
+在选定之前先产生备选方案。优先选择以相应比例的成本、安全与努力产生可信结论的路径。
 
-**Complete when:** there is a preferred path, its limitations are understood,
-and a weaker or stronger alternative is available if circumstances change.
+**完成条件：** 存在一条首选的路径、其局限已被理解，并且在情况变化时可用一个更强或更弱的备选方案。
 
-## Set a verification budget
+## 设定验证预算
 
-At the final state, state the distinct claims, assign one owner to establish or
-refute each, and choose the minimum non-duplicative evidence that covers the
-claims and important boundaries. Reuse evidence only while its relevant code,
-inputs, environment, and state remain valid. Required repository and release
-checks still apply; broaden or repeat verification only when a stated condition
-justifies it.
+在最终状态，陈述各个独立的论断，为每条分配一个所有者去确立或推翻它，并选择覆盖这些论断与重要边界的最小非重复证据。只有当其相关代码、输入、环境和状态仍然有效时，才复用证据。仓库与发布所要求的检查仍然适用；只有当某个已陈述的条件证明其必要时，才扩大或重复验证。
 
-## 3. Create a verification affordance when needed
+## 3. 在需要时创建验证辅助能力（verification affordance）
 
-When the existing system leaves the decisive truth too indirect or ambiguous,
-extend the evidence path with a **verification affordance**: the smallest
-capability that makes the relevant state controllable, observable, repeatable,
-and diagnosable for an agent.
+当现有系统使决定性的真相过于间接或含糊时，用**验证辅助能力（verification affordance）**扩展证据路径：一种最小的能力，使相关状态对一个 agent 而言可控、可观察、可重复且可诊断。
 
-Ask what capability would let an agent establish the claim directly, repeat the
-scenario from a known state, and explain a failure without inference. Prefer an
-affordance that strengthens directness, determinism, agent-legibility,
-isolation, resetability, or future reuse.
+询问什么样的能力能让一个 agent 直接确立论断、从已知状态重复场景，并在不靠推断的情况下解释失败。优先选择能强化直接性、确定性、agent 可读性、隔离性、可重置性或未来复用性的辅助能力。
 
-Treat the affordance as part of the evidence path, not an automatic product
-feature. Decide deliberately whether it is temporary or durable before building
-it.
+把该辅助能力视为证据路径的一部分，而不是自动的产品特性。在构建之前有意识地决定它是临时的还是持久的。
 
-**Complete when:** the chosen path can establish the claim directly enough for
-its stakes, and any needed affordance has a defined lifecycle.
+**完成条件：** 所选路径足以按其利害关系直接确立论断，并且任何所需的辅助能力都有明确的生命周期。
 
-## 4. Research when the path is unknown
+## 4. 当路径未知时进行研究
 
-When the right evidence path depends on an unfamiliar dependency, framework,
-external service, or rapidly changing capability, ask `@librarian` for focused
-research before committing to an approach.
+当正确的证据路径依赖于一个不熟悉的依赖、框架、外部服务或快速变化的能力时，在承诺某个方案之前请求 `@librarian` 做聚焦的研究。
 
-Ask for official or project-specific facilities, constraints, and trade-offs
-that affect this exact verification problem. Use existing project evidence
-directly when it already resolves the choice.
+请求官方或项目专属的、影响这个确切验证问题的设施、约束与权衡。当现有项目证据已经解决该选择时，直接使用它。
 
-**Complete when:** the chosen path rests on known capabilities and real
-constraints rather than assumption.
+**完成条件：** 所选路径建立在已知能力与真实约束之上，而非假设之上。
 
-## 5. Make the path runnable
+## 5. 让路径可运行
 
-Prepare only the support needed to follow the evidence path reliably. Keep the
-support narrow, repeatable, and safe to inspect.
+只准备可靠地遵循证据路径所需的支持。保持支持精简、可重复且可安全检查。
 
-Decide whether that support has recurring value or exists only to resolve the
-current uncertainty. Retain durable value deliberately; remove temporary
-support once it has served its purpose.
+决定该支持是否有反复使用的价值，还是仅为解决当前的不确定性而存在。有意识地保留持久的价值；一旦临时支持完成了使命就移除它。
 
-Ask before introducing dependencies, persistent diagnostic surfaces, or
-structural changes whose sole purpose is evidence gathering.
+在引入依赖、持久诊断界面或仅以收集证据为唯一目的的结构性改动之前，先询问。
 
-**Complete when:** the path can be followed without guessing about setup,
-state, or interpretation.
+**完成条件：** 无需猜测设置、状态或解读即可遵循该路径。
 
-## 6. Close the evidence path
+## 6. 收束证据路径
 
-After implementation, follow the planned path and interpret the resulting
-evidence against the original claim.
+实现之后，遵循计划的路径，并依据原始论断解读由此产生的证据。
 
-Report whether the claim was established, limited, or refuted; distinguish
-known facts from remaining uncertainty.
+报告该论断是被确立、被限制还是被推翻；区分已知事实与剩余的不确定性。
 
-**Complete when:** a future reader can see what supports the conclusion and
-what remains outside its reach.
+**完成条件：** 未来的读者能看到是什么支撑了结论，以及结论范围之外还剩下什么。
 
-## Scope
+## 适用范围
 
-Use this skill proportionately. Small mechanical changes can follow ordinary
-project checks directly. For larger multi-phase work, let this skill establish
-the evidence path that later work follows.
+相称地使用本技能。小的机械性改动可以直接遵循普通的项目检查。对于更大的多阶段工作，让本技能确立后续工作将遵循的证据路径。

@@ -49,7 +49,7 @@ export function createV2Setup(): (ctx: V2Context) => Promise<V2Cleanup> {
       });
     } catch (err) {
       log('[v2] FATAL: v1 factory init failed', String(err));
-      console.error('[oh-my-opencode-slim][v2] factory init failed:', err);
+      console.error('[omos-jx][v2] factory init failed:', err);
       // Don't hard-fail the whole plugin; register nothing and stay loaded.
       return async () => {};
     }
@@ -412,7 +412,7 @@ export function createV2Setup(): (ctx: V2Context) => Promise<V2Cleanup> {
     // would look like a successful load with an empty session.
     if (disposers.length === 0) {
       console.error(
-        '[oh-my-opencode-slim][v2] WARNING: no bridges registered — ' +
+        '[omos-jx][v2] WARNING: no bridges registered — ' +
           'the plugin loaded but registered nothing. Check the plugin log.',
       );
       log('[v2] health check: zero bridges registered');

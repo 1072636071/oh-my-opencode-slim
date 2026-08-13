@@ -68,14 +68,14 @@ export function manualBackgroundSubagentsInstructions(options?: {
   const fishExaSnippet = `set -gx ${EXA_ENV_NAME} 1`;
 
   if (shell === 'fish') {
-    return `Start OpenCode with background subagents and websearch enabled:\n  env ${ENV_NAME}=true ${EXA_ENV_NAME}=1 opencode\n\nOr add these to your fish startup file:\n  ${fishSnippet}\n  ${fishExaSnippet}`;
+    return `启用后台子代理与网络搜索后启动 OpenCode：\n  env ${ENV_NAME}=true ${EXA_ENV_NAME}=1 opencode\n\n或者将它们添加到您的 fish 启动文件中：\n  ${fishSnippet}\n  ${fishExaSnippet}`;
   }
 
   if (shell === 'bash' || shell === 'zsh') {
-    return `Start OpenCode with background subagents and websearch enabled:\n  ${ENV_NAME}=true ${EXA_ENV_NAME}=1 opencode\n\nOr add these to your shell startup file:\n  ${bashZshSnippet}\n  ${bashZshExaSnippet}`;
+    return `启用后台子代理与网络搜索后启动 OpenCode：\n  ${ENV_NAME}=true ${EXA_ENV_NAME}=1 opencode\n\n或者将它们添加到您的 shell 启动文件中：\n  ${bashZshSnippet}\n  ${bashZshExaSnippet}`;
   }
 
-  return `Start OpenCode with background subagents and websearch enabled:\n  ${ENV_NAME}=true ${EXA_ENV_NAME}=1 opencode\n\nOr add the matching pair to your shell startup file:\n  bash/zsh: ${bashZshSnippet}\n            ${bashZshExaSnippet}\n  fish: ${fishSnippet}\n        ${fishExaSnippet}`;
+  return `启用后台子代理与网络搜索后启动 OpenCode：\n  ${ENV_NAME}=true ${EXA_ENV_NAME}=1 opencode\n\n或者将对应的环境变量对添加到您的 shell 启动文件中：\n  bash/zsh: ${bashZshSnippet}\n            ${bashZshExaSnippet}\n  fish: ${fishSnippet}\n        ${fishExaSnippet}`;
 }
 
 export function expandHomePath(targetPath: string): string {

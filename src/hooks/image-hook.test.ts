@@ -563,7 +563,7 @@ describe('processImageAttachments image routing', () => {
     const configPath = path.join(
       workDir,
       '.opencode',
-      'oh-my-opencode-slim.json',
+      'omos-jx.json',
     );
     writeFileSync(configPath, '{}');
 

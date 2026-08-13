@@ -1,104 +1,63 @@
 ---
 name: deepwork
-description: High-cost orchestrator workflow for large, high-risk, multi-phase coding efforts with meaningful dependencies and review gates. Do not activate for routine multi-file changes.
+description: 面向大型、高风险、多阶段且具有重要依赖与评审关口（review gate）的编码任务的高成本编排工作流。不要为常规的多文件改动激活。英文触发词：deepwork, high-risk multi-phase, review gates
 ---
 
 # Deepwork
 
-Deepwork is an orchestrator workflow for heavy coding sessions. Use it only
-when the work is clearly large or high-risk: multiple dependent phases,
-cross-cutting architectural change, unsafe-to-partially-ship migration, or
-sustained coordination across several specialist lanes.
+Deepwork 是用于重型编码会话的编排工作流。仅当工作明显大型或高风险时才使用它：存在多个相互依赖的阶段、跨领域架构变更、无法部分交付（unsafe-to-partially-ship）的迁移，或需要在多个专家轨道（specialist lane）间进行持续协调。
 
-Do not infer Deepwork merely because a task touches multiple files. Do not use
-it for trivial edits, quick docs changes, simple bug fixes, or routine bounded
-features.
+不要仅仅因为任务触及多个文件就推断要使用 Deepwork。不要把它用于琐碎的编辑、快速的文档修改、简单的 bug 修复，或常规有界的特性开发。
 
-## Core Contract
+## 核心契约
 
-When deepwork is active, the orchestrator must manage the work as a scheduler,
-not as the default implementation worker.
+当 deepwork 处于激活状态时，orchestrator 必须像一个调度器（scheduler）一样管理工作，而不是作为默认的实现工人。
 
-Required behavior:
+必须的行为：
 
-- before planning, delegation, or creating a deepwork state file, inspect the
-  existing `.gitignore` and `.ignore`; add only missing entries, without
-  duplicates, so `.gitignore` contains `.slim/deepwork/` and `.ignore` contains
-  `!.slim/deepwork/` and `!.slim/deepwork/**`;
-- keep OpenCode todos aligned with the active deepwork phase;
-- create and maintain a local markdown progress file under `.slim/deepwork/`;
-- save code/doc deliverables to project paths (e.g. `src/`, `docs/`); reserve
-  `.slim/deepwork/` strictly for progress files;
-- write valuable research findings into that file as confirmed research context
-  when they are received and reconciled;
-- draft a plan before implementation;
-- create a phased implementation/delegation plan;
-- before dispatch, choose a small number of coherent implementation phases from
-  the work's dependencies and natural delivery boundaries; do not split work
-  merely to reduce an Oracle review's scope;
-- before execution, show the user a compact overview containing only phase
-  titles and order, each delegated specialist with its ownership/scope, and the
-  total Oracle reviews with the gate after each phase and a short reason for it;
-- before each implementation phase, decide the execution path: what can run in
-  parallel, what must be sequential, which specialists to delegate to, and
-  whether to split the same agent into multiple bounded lanes;
-- after each planned phase, validate and update the deepwork file, then ask
-  `@oracle` to review the phase result before continuing;
-- before an Oracle review, add relevant confirmed research findings and file
-  references to the deepwork file so Oracle can assess the decision or risk from
-  accepted context instead of redoing discovery;
-- triage and batch material actionable Oracle findings into one bounded
-  remediation pass, then validate it with focused evidence; request a follow-up
-  Oracle review only if that remediation changes the reviewed decision/risk or
-  the original concern cannot otherwise be verified;
-- when a phase includes `@designer`, preserve designer intent across later
-  phases. Use `@fixer` only for mechanical follow-up that does not alter the
-  UI/UX;
-- finish with final validation and a concise summary.
+- 在规划、委派或创建 deepwork 状态文件之前，检查现有的 `.gitignore` 和 `.ignore`；只添加缺失的条目，不重复添加，使 `.gitignore` 包含 `.slim/deepwork/`，`.ignore` 包含 `!.slim/deepwork/` 与 `!.slim/deepwork/**`；
+- 保持 OpenCode todos 与当前激活的 deepwork 阶段对齐；
+- 在 `.slim/deepwork/` 下创建并维护一个本地 markdown 进度文件；
+- 将代码/文档交付物保存到项目路径（如 `src/`、`docs/`）；把 `.slim/deepwork/` 严格保留给进度文件；
+- 在收到并核对有价值的研究发现后，把它们作为已确认的研究上下文写进该文件；
+- 在实现之前起草一份计划；
+- 创建分阶段的实现/委派计划；
+- 派发之前，根据工作的依赖与自然交付边界，挑选少量相互连贯的实现阶段；不要仅仅为了缩小 Oracle 评审的范围而拆分工作；
+- 执行之前，向用户展示一份精简概览，仅包含阶段标题与顺序、每个被委派的专家及其职责/范围、Oracle 评审总数及各阶段后的关口与其简短理由；
+- 在每个实现阶段之前，决定执行路径：哪些可以并行、哪些必须串行、委派给哪些专家，以及是否要把同一个 agent 拆分为多个有界的轨道；
+- 在每个计划阶段之后，校验并更新 deepwork 文件，然后在继续之前请求 `@oracle` 评审该阶段的结果；
+- 在 Oracle 评审之前，把相关且已确认的研究发现与文件引用加入 deepwork 文件，使 Oracle 能基于已接受的上下文评估决策或风险，而不是重新做发现工作；
+- 把 Oracle 产生的实质可操作意见分类并批量化到一次有界的补救（remediation）中，然后用聚焦的证据校验它；仅当该补救改变了被评审的决策/风险，或原始关切无法以其他方式验证时，才请求后续的 Oracle 评审；
+- 当某个阶段包含 `@designer` 时，在后续阶段保留设计师意图。仅对不改变 UI/UX 的机械性后续工作使用 `@fixer`；
+- 以最终校验和一份精简摘要收尾。
 
-## Planned Phase Reviews
+## 计划阶段的评审
 
-Oracle reviews are automatic gates between the planned implementation phases.
-Before dispatch, decide the phases from the task itself: its dependencies,
-integration boundaries, and meaningful delivery points. Record the phase order,
-the total review count, the review after each phase, and a short reason for each
-gate in the deepwork file and compact user overview.
+Oracle 评审是计划实现阶段之间的自动关口。派发前，从任务本身决定阶段：其依赖、集成边界和有意义的交付点。在 deepwork 文件与精简用户概览中记录阶段顺序、评审总数、每个阶段之后的评审，以及每个关口的一条简短理由。
 
-Avoid micro-phases created only to make reviews smaller or cheaper. Larger,
-complex tasks can have broader phases, broader patches, and correspondingly
-broader phase reviews. The goal is a sensible number of predictable review
-gates, not the smallest possible review scope. Never add an extra Oracle review
-merely to re-confirm a mechanical fixer change.
+避免仅为了让评审更小或更便宜而制造微阶段。更大、更复杂的任务可以有更宽的阶段、更宽的补丁，以及相应更宽的阶段评审。目标是一组合理数量的可预测评审关口，而不是尽可能小的评审范围。永远不要仅仅为了重新确认一次机械的 fixer 改动而额外增加一次 Oracle 评审。
 
-## Designer Handoff Guardrail
+## 设计师交接护栏
 
-When a deepwork phase includes `@designer`, treat the delivered UI/UX as
-accepted design intent for later phases. Record any important design decisions in
-the deepwork file before continuing.
+当某个 deepwork 阶段包含 `@designer` 时，把交付的 UI/UX 视为后续阶段已接受的设计意图。在继续之前，把任何重要的设计决策记录到 deepwork 文件中。
 
-After designer work:
+在设计师工作之后：
 
-- preserve layout, rhythm, hierarchy, motion, spacing, color, affordances,
-  responsiveness, and component feel;
-- review and improve user-facing copy with grounded, normal wording, but do not
-  change visual structure or interaction intent;
-- route follow-up visual, responsive, motion, hierarchy, polish, or
-  component-feel changes back to `@designer`;
-- use `@fixer` only for bounded mechanical follow-up that preserves the design
-  exactly, such as wiring, tests, type fixes, or non-visual behavior changes;
-- if design intent must change, record why in the deepwork file before changing
-  it.
+- 保留布局、节奏、层级、动效、间距、配色、可感知性（affordance）、响应式以及组件手感；
+- 以接地气、正常的措辞评审并改进面向用户的文案，但不要改变视觉结构或交互意图；
+- 把后续的视觉、响应式、动效、层级、打磨或组件手感类改动路由回 `@designer`；
+- 仅对精确保留设计的有界机械性后续工作使用 `@fixer`，例如接线、测试、类型修复或非视觉行为改动；
+- 如果设计意图必须改变，在改变之前先在 deepwork 文件中记录原因。
 
-## Deepwork File
+## Deepwork 文件
 
-Create a task-specific file such as:
+创建一个任务专属的文件，例如：
 
 ```text
 .slim/deepwork/<short-task-slug>.md
 ```
 
-Before creating this file—and before planning or delegation—inspect the existing
-`.gitignore` and `.ignore`. Add only missing entries and do not add duplicates:
+在创建此文件之前——以及在规划或委派之前——检查现有的 `.gitignore` 和 `.ignore`。只添加缺失的条目，不要重复添加：
 
 ```gitignore
 # .gitignore
@@ -111,35 +70,27 @@ Before creating this file—and before planning or delegation—inspect the exis
 !.slim/deepwork/**
 ```
 
-These rules keep deepwork state git-local while allowing OpenCode to read it.
+这些规则让 deepwork 状态保持 git 本地化，同时允许 OpenCode 读取它。
 
-Do not follow a rigid template. Choose whatever markdown structure best fits the
-work. The file only needs to remain useful as persistent session state and should
-capture, as applicable:
+不要遵循僵化的模板。选择最适合该项工作的任意 markdown 结构。文件只需作为持久的会话状态保持有用，并应根据情况捕获：
 
-- current goal and understanding;
-- researched, factual context from `@librarian` to avoid oracle doing its own
-  research;
-- plan drafts, Oracle review budget/gates, and review notes;
-- implementation phases and status;
-- validation results;
-- unresolved questions, blockers, and follow-ups.
+- 当前目标与理解；
+- 来自 `@librarian` 的、已研究的、事实性的上下文，以避免 oracle 自己做研究；
+- 计划草稿、Oracle 评审预算/关口，以及评审笔记；
+- 实现阶段与状态；
+- 校验结果；
+- 未解决的问题、阻塞项与后续事项。
 
-Update this file after major decisions, valuable specialist research, reviews,
-phase completions, validation results, and scope changes.
-When `@librarian` docs, code reads, or external references produce useful
-information, reconcile the result and record the accepted findings here so later
-planning and reviews share the same context instead of rediscovering it.
-Don't put actual contents of local files, reference them by path only.
+在重大决策、有价值的专家研究、评审、阶段完成、校验结果和范围变更之后，更新该文件。
+当 `@librarian` 的文档、代码阅读或外部引用产生有用信息时，核对结果并把已接受的发现记录在这里，以便后续规划与评审共享同一上下文，而不是重新发现。
+不要把本地文件的实际内容放进文件，只按路径引用它们。
 
-## Scheduler Discipline
+## 调度纪律
 
-Use the scheduler model throughout:
+全程使用调度器模型：
 
-- follow Orchestrator delegations rules
-- record task/session IDs and ownership boundaries;
-- wait for hook-driven background completion before consuming background results;
-- avoid blocking Orchestrator lane while background jobs run; if no independent
-  work remains, stop briefly and let the completion event resume the workflow;
-- do not advance to the next phase while relevant jobs are running or terminal
-  results are unreconciled.
+- 遵循 Orchestrator 的委派规则；
+- 记录任务/会话 ID 与所有权边界；
+- 在消费后台结果之前，等待由钩子驱动的后台完成；
+- 当后台任务运行时，避免阻塞 Orchestrator 轨道；如果没有可独立进行的工作，短暂停止，让完成事件恢复工作流；
+- 当相关任务仍在运行或最终结果尚未核对一致时，不要推进到下一个阶段。

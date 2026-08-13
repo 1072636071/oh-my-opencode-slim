@@ -24,7 +24,7 @@ type WakeGateStore = {
   order: string[];
 };
 
-const STORE_KEY = Symbol.for('oh-my-opencode-slim.orchestrator-wake-gate');
+const STORE_KEY = Symbol.for('omos-jx.orchestrator-wake-gate');
 const MAX_TRACKED_SESSIONS = 256;
 
 function getStore(): WakeGateStore {

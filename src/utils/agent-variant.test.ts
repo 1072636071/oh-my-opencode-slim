@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import type { PluginConfig } from '../config';
 import { RuntimeConfig } from '../config/runtime';
-import { normalizeAgentName, resolveRuntimeAgentName } from './agent-variant';
+import {
+  createDisplayNameMentionRewriter,
+  normalizeAgentName,
+  resolveRuntimeAgentName,
+} from './agent-variant';
 
 const TEST_DIRECTORY = 'runtime-test-agent-variant';
 
@@ -91,6 +95,65 @@ describe('resolveRuntimeAgentName', () => {
 
     expect(resolveRuntimeAgentName(runtimeFor(config), '  @unknown  ')).toBe(
       'unknown',
+    );
+  });
+
+  test('resolves default 唐风 display name to internal name', () => {
+    expect(resolveRuntimeAgentName(runtimeFor(undefined), 'a司察')).toBe(
+      'explorer',
+    );
+    expect(resolveRuntimeAgentName(runtimeFor(undefined), 'a内阁')).toBe(
+      'orchestrator',
+    );
+  });
+
+  test('resolves user display name overriding the 唐风 default', () => {
+    const config = {
+      agents: {
+        explorer: { displayName: 'researcher' },
+      },
+    } as PluginConfig;
+
+    expect(resolveRuntimeAgentName(runtimeFor(config), 'researcher')).toBe(
+      'explorer',
+    );
+    // The overridden default is no longer resolvable under the default name.
+    expect(resolveRuntimeAgentName(runtimeFor(config), 'a司察')).toBe(
+      'a司察',
+    );
+  });
+});
+
+describe('createDisplayNameMentionRewriter', () => {
+  test('rewrites default 唐风 mention @a司察 to internal @explorer', () => {
+    const rewrite = createDisplayNameMentionRewriter(runtimeFor(undefined));
+    expect(rewrite('Delegate to @a司察 for the task.')).toBe(
+      'Delegate to @explorer for the task.',
+    );
+  });
+
+  test('rewrites ASCII display name mention', () => {
+    const config = {
+      agents: {
+        explorer: { displayName: 'researcher' },
+      },
+    } as PluginConfig;
+    const rewrite = createDisplayNameMentionRewriter(runtimeFor(config));
+    expect(rewrite('Ask @researcher to look it up.')).toBe(
+      'Ask @explorer to look it up.',
+    );
+  });
+
+  test('does not rewrite a longer token that merely starts with the display name', () => {
+    const config = {
+      agents: {
+        explorer: { displayName: 'researcher' },
+      },
+    } as PluginConfig;
+    const rewrite = createDisplayNameMentionRewriter(runtimeFor(config));
+    // `researchers` is a distinct token; the (?![\w]) guard must keep it.
+    expect(rewrite('Ask @researchers about it.')).toBe(
+      'Ask @researchers about it.',
     );
   });
 });

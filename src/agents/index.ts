@@ -5,6 +5,7 @@ import {
   type AgentOverrideConfig,
   ALL_AGENT_NAMES,
   DEFAULT_DISABLED_AGENTS,
+  DEFAULT_DISPLAY_NAMES,
   DEFAULT_MODELS,
   loadAgentPrompt,
   type PluginConfig,
@@ -41,6 +42,12 @@ type AgentFactory = (
 
 const CANCEL_TASK_ALLOWED_AGENTS = new Set(['orchestrator']);
 const SAFE_AGENT_ALIAS_RE = /^[a-z][a-z0-9_-]*$/i;
+
+// Display names accept either a safe ASCII agent alias (researcher, advisor)
+// or the 唐风 `a`+Han pattern (a内阁, a司察). The `a` ASCII prefix gives the
+// mention rewriter a clean word boundary after the trailing Han character.
+// The `u` flag is required for the `\p{Script=Han}` Unicode property escape.
+const SAFE_DISPLAY_NAME_RE = /^(?:[a-z][a-z0-9_-]*|a[\p{Script=Han}]+)$/iu;
 
 function getPrimaryModelFromOverride(
   override: AgentOverrideConfig | undefined,
@@ -118,7 +125,7 @@ function buildAcpAgentDefinition(
 }
 
 function isSafeDisplayName(displayName: string): boolean {
-  return SAFE_AGENT_ALIAS_RE.test(displayName);
+  return SAFE_DISPLAY_NAME_RE.test(displayName);
 }
 
 // Agent Configuration Helpers
@@ -559,6 +566,18 @@ export function createAgents(
     runtime.disabledSkills,
   );
 
+  // Apply default 唐风 display names for built-in agents that have no
+  // user-configured displayName. This is the config-layer default (ADR-030
+  // 允许区 = 显示名); factories stay upstream-clean and user overrides win.
+  if (!orchestrator.displayName && DEFAULT_DISPLAY_NAMES.orchestrator) {
+    orchestrator.displayName = DEFAULT_DISPLAY_NAMES.orchestrator;
+  }
+  for (const agent of allSubAgents) {
+    if (!agent.displayName && DEFAULT_DISPLAY_NAMES[agent.name]) {
+      agent.displayName = DEFAULT_DISPLAY_NAMES[agent.name];
+    }
+  }
+
   // Collect all display names from orchestrator and all subagents
   const displayNameMap = new Map<string, string>();
   if (orchestrator.displayName) {
@@ -599,7 +618,7 @@ export function createAgents(
     const normalizedDisplayName = normalizeAgentName(displayName);
     if (!isSafeDisplayName(normalizedDisplayName)) {
       throw new Error(
-        `displayName '${normalizedDisplayName}' must match /^[a-z][a-z0-9_-]*$/i`,
+        `displayName '${normalizedDisplayName}' must be a safe ASCII agent alias (/^[a-z][a-z0-9_-]*$/i) or a 唐风 'a'+Han display name (/^a[\\p{Script=Han}]+$/u)`,
       );
     }
     if (usedDisplayNames.has(normalizedDisplayName)) {
@@ -658,7 +677,7 @@ export function createAgents(
           `   - task(subagent_type='${a.name}', description='Councillor ${getCouncillorSeatName(a.name)} on <brief topic>', prompt=<user's question>)`,
       )
       .join('\n');
-    updatedPrompt = `${updatedPrompt}\n\n## Council Mode\n\nWhen you need to run a council or the user asks for consensus/multiple opinions, use this procedure INSTEAD of delegating to @council:\n\n1. If the question references an external resource (PR, URL, issue, doc), fetch its content FIRST using your own tools (webfetch/bash/gh), then embed a concise summary in the prompt you send to each councillor — councillors have read-only codebase access only and cannot fetch external content themselves.\n2. Dispatch the user's question (with any fetched context) to each councillor in PARALLEL via task():\n${dispatchList}\n3. Collect ALL councillor responses. If any councillor returns empty or does not respond within 3 minutes, proceed without it — do not wait indefinitely. If a councillor's response is empty, retry that councillor once before continuing.\n4. Call task(subagent_type='council', description='Synthesize council report') with a prompt that includes the original user question AND all councillor responses. For each councillor, label its response with its seat name AND its model (e.g. "alpha (gpt-5.6-luna)"). Format each councillor's seat name and response clearly separated. If a councillor failed or timed out, include that status explicitly (e.g. "beta (gemini-3-pro): FAILED/TIMED OUT") instead of omitting it. Skip only councillors that returned empty after one retry.\n5. Present the council's synthesized report.\n\nThis ensures each councillor runs with its own model and the council agent synthesizes the full multi-model consensus.`;
+    updatedPrompt = `${updatedPrompt}\n\n## 集议模式（Council Mode）\n\n当你需要召开集议，或用户要求共识/多方意见时，请使用以下流程，**而不是**委派给 @council：\n\n1. 若问题引用了外部资源（PR、URL、issue、文档），先用你自己的工具（webfetch/bash/gh）获取其内容，然后把一段简洁摘要嵌入你要发送给每位 councillor 的提示词中——councillor 只有代码库只读权限，无法自行获取外部内容。\n2. 通过 task() **并行**把用户问题（含已获取的上下文）派发给每位 councillor：\n${dispatchList}\n3. 收集 ALL 所有 councillor 的响应。若某位 councillor 返回空或在 3 分钟内未响应，则不带它继续——不要无限期等待。若某位 councillor 响应为空，在继续前先重试该 councillor 一次。\n4. 用包含原始用户问题 AND 所有 councillor 响应的提示词调用 task(subagent_type='council', description='综合集议报告')。对每位 councillor，用其席位名 AND 模型为其响应标注（例如 "alpha (gpt-5.6-luna)"）。将每位 councillor 的席位名与响应清晰分开。若某位 councillor 失败或超时，明确包含该状态（例如 "beta (gemini-3-pro): FAILED/TIMED OUT"），而不要省略。只跳过重试一次后仍为空的 councillor。\n5. 呈现集议的综合报告。\n\n这能确保每位 councillor 使用自己的模型运行，并由集议智能体综合出完整的多模型共识。`;
   }
 
   orchestrator.config.prompt = updatedPrompt;

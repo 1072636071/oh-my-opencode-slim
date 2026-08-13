@@ -146,7 +146,7 @@ describe('displayName', () => {
     };
 
     expect(() => createAgents(runtimeFor(config))).toThrow(
-      "displayName 'senior reviewer' must match /^[a-z][a-z0-9_-]*$/i",
+      /displayName 'senior reviewer' must be a safe ASCII agent alias/,
     );
   });
 
@@ -231,5 +231,76 @@ describe('displayName', () => {
 
     expect(sdkConfigs['councillor-alpha']?.hidden).toBe(true);
     expect(sdkConfigs['councillor-alpha']?.mode).toBe('subagent');
+  });
+
+  test('applies default 唐风 display names when none configured', () => {
+    const sdkConfigs = getAgentConfigs(runtimeFor(undefined));
+
+    // Host-facing keys are the `a`+Han display names. Bracket notation is
+    // intentional: dot notation with Han identifiers is less readable.
+    // biome-ignore lint/complexity/useLiteralKeys: non-ASCII `a`+Han keys
+    expect(sdkConfigs['a内阁']?.mode).toBe('primary');
+    // biome-ignore lint/complexity/useLiteralKeys: non-ASCII `a`+Han keys
+    expect(sdkConfigs['a司察']?.mode).toBe('subagent');
+    // biome-ignore lint/complexity/useLiteralKeys: non-ASCII `a`+Han keys
+    expect(sdkConfigs['a博士']?.mode).toBe('subagent');
+
+    // Internal names remain registered as hidden aliases.
+    expect(sdkConfigs.orchestrator?.hidden).toBe(true);
+    expect(sdkConfigs.explorer?.hidden).toBe(true);
+  });
+
+  test('user displayName override wins over 唐风 default', () => {
+    const config: PluginConfig = {
+      agents: {
+        explorer: { displayName: 'researcher' },
+      },
+    };
+
+    const sdkConfigs = getAgentConfigs(runtimeFor(config));
+
+    expect(sdkConfigs.researcher).toBeDefined();
+    // biome-ignore lint/complexity/useLiteralKeys: non-ASCII `a`+Han keys
+    expect(sdkConfigs['a司察']).toBeUndefined();
+  });
+
+  test('accepts 唐风 `a`+Han display name configured via config', () => {
+    const config: PluginConfig = {
+      agents: {
+        explorer: { displayName: 'a司察' },
+      },
+    };
+
+    const sdkConfigs = getAgentConfigs(runtimeFor(config));
+    // biome-ignore lint/complexity/useLiteralKeys: non-ASCII `a`+Han keys
+    expect((sdkConfigs['a司察'] as { displayName?: string }).displayName).toBe(
+      'a司察',
+    );
+  });
+
+  test('rejects 唐风 name without ASCII `a` prefix', () => {
+    const config: PluginConfig = {
+      agents: {
+        explorer: { displayName: '司察' },
+      },
+    };
+
+    expect(() => createAgents(runtimeFor(config))).toThrow(
+      /displayName '司察' must be a safe ASCII agent alias/,
+    );
+  });
+
+  test('rejects 唐风 display name colliding with another agent name', () => {
+    // `a内阁` is a valid Han display name but must not collide across agents.
+    const config: PluginConfig = {
+      agents: {
+        explorer: { displayName: 'a内阁' },
+        librarian: { displayName: 'a内阁' },
+      },
+    };
+
+    expect(() => createAgents(runtimeFor(config))).toThrow(
+      "Duplicate displayName 'a内阁' assigned to multiple agents",
+    );
   });
 });

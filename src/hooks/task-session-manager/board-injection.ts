@@ -44,7 +44,7 @@ import {
 // ── Constants ──────────────────────────────────────────────────────────
 
 export const BACKGROUND_JOB_BOARD_METADATA_KEY =
-  'oh-my-opencode-slim.backgroundJobBoard';
+  'omos-jx.backgroundJobBoard';
 
 const BACKGROUND_COMPLETION_COMPLETED = /^Background task completed: /;
 const BACKGROUND_COMPLETION_FAILED = /^Background task failed: /;
@@ -973,7 +973,7 @@ function injectCheckpointBoard(
       }
       snapshotState.snapshots.push({
         anchorKey,
-        id: `oh-my-opencode-slim:background-job-board:${encodedSessionID}:${sequence}`,
+        id: `omos-jx:background-job-board:${encodedSessionID}:${sequence}`,
         text: reminder,
         terminalUnreconciledTaskIDs: boardMeta.terminalUnreconciledTaskIDs,
       });

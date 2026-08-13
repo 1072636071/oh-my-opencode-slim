@@ -120,7 +120,7 @@ describe('switchPresetOnDisk', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
 
-    const configPath = path.join(configDir, 'oh-my-opencode-slim.jsonc');
+    const configPath = path.join(configDir, 'omos-jx.jsonc');
     fs.writeFileSync(
       configPath,
       `{
@@ -265,7 +265,7 @@ describe('writePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'omos-jx.json'),
       '{"preset":"old"}',
     );
 
@@ -276,7 +276,7 @@ describe('writePreset', () => {
     expect(ok).toBe(true);
     const persisted = JSON.parse(
       fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'omos-jx.json'),
         'utf-8',
       ),
     ) as { presets?: Record<string, unknown> };
@@ -292,7 +292,7 @@ describe('writePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'omos-jx.json'),
       JSON.stringify({
         presets: { scout: { orchestrator: { model: 'old' } } },
       }),
@@ -304,7 +304,7 @@ describe('writePreset', () => {
 
     const persisted = JSON.parse(
       fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'omos-jx.json'),
         'utf-8',
       ),
     ) as { presets?: Record<string, unknown> };
@@ -315,7 +315,7 @@ describe('writePreset', () => {
     const configDir = path.join(tempDir, 'opencode-config');
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
-    fs.writeFileSync(path.join(configDir, 'oh-my-opencode-slim.json'), '{}');
+    fs.writeFileSync(path.join(configDir, 'omos-jx.json'), '{}');
 
     const ok = writePreset(tempDir, 'solo', {
       orchestrator: { model: 'x' },
@@ -324,7 +324,7 @@ describe('writePreset', () => {
     expect(ok).toBe(true);
     const persisted = JSON.parse(
       fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'omos-jx.json'),
         'utf-8',
       ),
     ) as { presets?: Record<string, unknown> };
@@ -338,7 +338,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'omos-jx.json'),
       JSON.stringify({
         presets: {
           scout: { orchestrator: { model: 'a' } },
@@ -352,7 +352,7 @@ describe('deletePreset', () => {
     expect(ok).toBe(true);
     const persisted = JSON.parse(
       fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'omos-jx.json'),
         'utf-8',
       ),
     ) as { presets?: Record<string, unknown> };
@@ -364,7 +364,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'omos-jx.json'),
       JSON.stringify({
         preset: 'scout',
         presets: { scout: { orchestrator: { model: 'a' } } },
@@ -375,7 +375,7 @@ describe('deletePreset', () => {
 
     const persisted = JSON.parse(
       fs.readFileSync(
-        path.join(configDir, 'oh-my-opencode-slim.json'),
+        path.join(configDir, 'omos-jx.json'),
         'utf-8',
       ),
     ) as { preset?: string; presets?: Record<string, unknown> };
@@ -388,7 +388,7 @@ describe('deletePreset', () => {
     fs.mkdirSync(configDir, { recursive: true });
     process.env.OPENCODE_CONFIG_DIR = configDir;
     fs.writeFileSync(
-      path.join(configDir, 'oh-my-opencode-slim.json'),
+      path.join(configDir, 'omos-jx.json'),
       JSON.stringify({ presets: { keep: { orchestrator: { model: 'a' } } } }),
     );
 

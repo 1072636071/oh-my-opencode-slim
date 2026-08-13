@@ -10,7 +10,7 @@
  * so it triggers no LLM turn — same channel as the built-in `/models`.
  *
  * All preset mutations are written to the user-level config file
- * (`oh-my-opencode-slim.json[c]`). Applying a preset persists the preset
+ * (`omos-jx.json[c]`). Applying a preset persists the preset
  * name only — the sidebar is NOT refreshed mid-session, because the agent
  * registry is unchanged and showing new models against running agents
  * would be misleading. The new preset takes effect on the next
@@ -84,12 +84,12 @@ function showPresetList(state: ManagerState): void {
   }
 
   const options: TuiDialogSelectOption<string>[] = names.map((name) => ({
-    title: name === activePreset ? `${name} (active)` : name,
+    title: name === activePreset ? `${name}（当前）` : name,
     value: name,
     description: describePreset(presets[name]),
   }));
   options.push({
-    title: '+ Create new preset',
+    title: '+ 新建预设',
     value: ACTION_NEW_PRESET,
   });
 
@@ -98,8 +98,8 @@ function showPresetList(state: ManagerState): void {
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogSelect<string>({
-        title: 'Presets',
-        placeholder: 'Select a preset to apply or edit',
+        title: '预设',
+        placeholder: '选择要应用或编辑的预设',
         options,
         onSelect: (option) => {
           if (option.value === ACTION_NEW_PRESET) {
@@ -115,10 +115,10 @@ function showPresetList(state: ManagerState): void {
 
 function showPresetActions(state: ManagerState, presetName: string): void {
   const options: TuiDialogSelectOption<string>[] = [
-    { title: 'Apply preset (reload to take effect)', value: 'apply' },
-    { title: 'Edit agents', value: 'edit' },
-    { title: 'Delete preset', value: 'delete' },
-    { title: '← Back', value: ACTION_BACK },
+    { title: '应用预设（重新加载后生效）', value: 'apply' },
+    { title: '编辑助手', value: 'edit' },
+    { title: '删除预设', value: 'delete' },
+    { title: '← 返回', value: ACTION_BACK },
   ];
 
   state.api.ui.dialog.replace(() =>
@@ -126,7 +126,7 @@ function showPresetActions(state: ManagerState, presetName: string): void {
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogSelect<string>({
-        title: `Preset: ${presetName}`,
+        title: `预设：${presetName}`,
         options,
         onSelect: (option) => {
           switch (option.value) {
@@ -149,7 +149,7 @@ function showPresetActions(state: ManagerState, presetName: string): void {
 }
 
 function applyPreset(state: ManagerState, presetName: string): void {
-  applyPresetWithMessage(state, presetName, 'Preset saved');
+  applyPresetWithMessage(state, presetName, '预设已保存');
 }
 
 /**
@@ -171,9 +171,9 @@ function applyPresetWithMessage(
   state.api.ui.dialog.clear();
   state.api.ui.toast({
     variant: result.ok ? 'success' : 'warning',
-    title: result.ok ? title : 'Preset switch failed',
+    title: result.ok ? title : '预设切换失败',
     message: result.ok
-      ? `Saved preset "${presetName}". Start a new conversation (or reload OpenCode) to use it. ${result.summary.join('; ')}`
+      ? `已保存预设"${presetName}"。开启新对话（或重新加载 OpenCode）以生效。${result.summary.join('; ')}`
       : result.message,
   });
 }
@@ -184,17 +184,17 @@ function confirmDeletePreset(state: ManagerState, presetName: string): void {
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogConfirm({
-        title: 'Delete preset',
-        message: `Delete preset "${presetName}"? This cannot be undone.`,
+        title: '删除预设',
+        message: `删除预设"${presetName}"？此操作无法撤销。`,
         onConfirm: () => {
           const ok = deletePreset(state.directory, presetName);
           state.api.ui.dialog.clear();
           state.api.ui.toast({
             variant: ok ? 'success' : 'warning',
-            title: ok ? 'Preset deleted' : 'Delete failed',
+            title: ok ? '预设已删除' : '删除失败',
             message: ok
-              ? `Deleted preset "${presetName}".`
-              : `Could not delete "${presetName}" (it may not exist in the user config file).`,
+              ? `已删除预设"${presetName}"。`
+              : `无法删除"${presetName}"（它可能不存在于用户配置文件中）。`,
           });
           showPresetList(state);
         },
@@ -213,8 +213,8 @@ function promptAndCreatePreset(
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogPrompt({
-        title: 'Create new preset',
-        placeholder: 'preset-name',
+        title: '新建预设',
+        placeholder: '预设名称',
         onConfirm: (value) => {
           const name = value.trim();
           if (!name) {
@@ -224,8 +224,8 @@ function promptAndCreatePreset(
           if (/\s/.test(name)) {
             state.api.ui.toast({
               variant: 'warning',
-              title: 'Invalid name',
-              message: 'Preset names cannot contain spaces.',
+              title: '名称无效',
+              message: '预设名称不能包含空格。',
             });
             promptAndCreatePreset(state, onCancel);
             return;
@@ -261,8 +261,8 @@ function confirmOverwritePreset(
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogConfirm({
-        title: 'Preset exists',
-        message: `A preset named "${name}" already exists. Overwrite it with a new empty preset?`,
+        title: '预设已存在',
+        message: `名为"${name}"的预设已存在。要用一个新的空预设覆盖它吗？`,
         onConfirm: () => {
           editPresetWorkingCopy(state, name, {});
         },
@@ -290,21 +290,21 @@ function editPresetWorkingCopy(
     value: name,
     description: describeOverride(working[name]),
   }));
-  options.push({ title: '+ Add agent', value: ACTION_ADD_AGENT });
-  options.push({ title: '− Remove agent', value: '__omo_remove_agent__' });
-  options.push({ title: '💾 Save', value: '__omo_save__' });
+  options.push({ title: '+ 添加助手', value: ACTION_ADD_AGENT });
+  options.push({ title: '− 移除助手', value: '__omo_remove_agent__' });
+  options.push({ title: '💾 保存', value: '__omo_save__' });
   options.push({
-    title: '💾 Save & Apply',
+    title: '💾 保存并应用',
     value: '__omo_save_apply__',
   });
-  options.push({ title: '← Back', value: ACTION_BACK });
+  options.push({ title: '← 返回', value: ACTION_BACK });
 
   state.api.ui.dialog.replace(() =>
     state.api.ui.Dialog({
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogSelect<string>({
-        title: `Edit preset: ${presetName}`,
+        title: `编辑预设：${presetName}`,
         options,
         onSelect: (option) => {
           switch (option.value) {
@@ -323,7 +323,7 @@ function editPresetWorkingCopy(
                 applyPresetWithMessage(
                   state,
                   presetName,
-                  'Preset saved & applied',
+                  '预设已保存并应用',
                 );
               } else {
                 // savePreset is called silent=true to avoid a double toast on
@@ -332,8 +332,8 @@ function editPresetWorkingCopy(
                 // user staring at an unchanged Level 2 dialog with no message.
                 state.api.ui.toast({
                   variant: 'warning',
-                  title: 'Save failed',
-                  message: `Could not write preset "${presetName}" to the config file.`,
+                  title: '保存失败',
+                  message: `无法将预设"${presetName}"写入配置文件。`,
                 });
               }
               break;
@@ -361,8 +361,8 @@ function promptAddAgent(
   if (available.length === 0) {
     state.api.ui.toast({
       variant: 'info',
-      title: 'No agents left',
-      message: 'All known agents are already in this preset.',
+      title: '没有更多助手',
+      message: '所有已知助手都已在该预设中。',
     });
     editPresetWorkingCopy(state, presetName, working);
     return;
@@ -371,14 +371,14 @@ function promptAddAgent(
     title: n,
     value: n,
   }));
-  options.push({ title: '← Back', value: ACTION_BACK });
+  options.push({ title: '← 返回', value: ACTION_BACK });
 
   state.api.ui.dialog.replace(() =>
     state.api.ui.Dialog({
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogSelect<string>({
-        title: 'Add agent',
+        title: '添加助手',
         options,
         onSelect: (option) => {
           if (option.value === ACTION_BACK) {
@@ -403,8 +403,8 @@ function promptRemoveAgent(
   if (agentNames.length === 0) {
     state.api.ui.toast({
       variant: 'info',
-      title: 'No agents',
-      message: 'This preset has no agents to remove.',
+      title: '没有助手',
+      message: '此预设中没有可移除的助手。',
     });
     editPresetWorkingCopy(state, presetName, working);
     return;
@@ -414,14 +414,14 @@ function promptRemoveAgent(
     value: n,
     description: describeOverride(working[n]),
   }));
-  options.push({ title: '← Back', value: ACTION_BACK });
+  options.push({ title: '← 返回', value: ACTION_BACK });
 
   state.api.ui.dialog.replace(() =>
     state.api.ui.Dialog({
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogSelect<string>({
-        title: 'Remove agent',
+        title: '移除助手',
         options,
         onSelect: (option) => {
           if (option.value === ACTION_BACK) {
@@ -431,8 +431,8 @@ function promptRemoveAgent(
           const next = removeAgentFromPreset(working, option.value);
           state.api.ui.toast({
             variant: 'success',
-            title: 'Agent removed',
-            message: `Removed ${option.value} from preset.`,
+            title: '助手已移除',
+            message: `已从预设中移除 ${option.value}。`,
           });
           editPresetWorkingCopy(state, presetName, next);
         },
@@ -459,10 +459,10 @@ function savePreset(
   if (!silent) {
     state.api.ui.toast({
       variant: ok ? 'success' : 'warning',
-      title: ok ? 'Preset saved' : 'Save failed',
+      title: ok ? '预设已保存' : '保存失败',
       message: ok
-        ? `Saved preset "${presetName}" to config.`
-        : `Could not write preset "${presetName}" to the config file.`,
+        ? `已将预设"${presetName}"保存到配置。`
+        : `无法将预设"${presetName}"写入配置文件。`,
     });
   }
   if (returnToList) {
@@ -540,8 +540,8 @@ function pickModel(
   // dialog.clear() while the async callback later calls dialog.replace().
   state.api.ui.toast({
     variant: 'info',
-    title: 'Loading models',
-    message: `Fetching available models for ${agentName}…`,
+    title: '正在加载模型',
+    message: `正在为 ${agentName} 获取可用模型…`,
   });
 
   void (async () => {
@@ -551,8 +551,8 @@ function pickModel(
     } catch (err) {
       state.api.ui.toast({
         variant: 'warning',
-        title: 'Could not load models',
-        message: `Failed to fetch providers: ${String(err)}`,
+        title: '无法加载模型',
+        message: `获取提供商失败：${String(err)}`,
       });
       editPresetWorkingCopy(state, presetName, working);
       return;
@@ -561,9 +561,8 @@ function pickModel(
     if (options.length === 0) {
       state.api.ui.toast({
         variant: 'warning',
-        title: 'No models available',
-        message:
-          'Could not retrieve the model list. You can edit the preset config file manually.',
+        title: '没有可用模型',
+        message: '无法获取模型列表。您可以手动编辑预设配置文件。',
       });
       editPresetWorkingCopy(state, presetName, working);
       return;
@@ -590,8 +589,8 @@ function pickModel(
           size: 'large',
           onClose: () => state.api.ui.dialog.clear(),
           children: state.api.ui.DialogSelect<string>({
-            title: `Edit ${agentName} — model`,
-            placeholder: 'Search models',
+            title: `编辑 ${agentName} — 模型`,
+            placeholder: '搜索模型',
             current: currentModel,
             options: selectOptions,
             onSelect: (option) => {
@@ -615,7 +614,7 @@ function pickModel(
     } catch (err) {
       state.api.ui.toast({
         variant: 'error',
-        title: 'Model picker error',
+        title: '模型选择器错误',
         message: String(err),
       });
       editPresetWorkingCopy(state, presetName, working);
@@ -638,7 +637,7 @@ function pickVariant(
   }
 
   const options: TuiDialogSelectOption<string>[] = [
-    { title: 'none', value: '', description: 'no variant' },
+    { title: '无', value: '', description: '无变体' },
     ...availableVariants.map((v) => ({ title: v, value: v })),
   ];
 
@@ -647,7 +646,7 @@ function pickVariant(
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogSelect<string>({
-        title: `Edit ${agentName} — variant (thinking strength)`,
+        title: `编辑 ${agentName} — 变体（思考强度）`,
         current: typeof current.variant === 'string' ? current.variant : '',
         options,
         onSelect: (option) => {
@@ -676,16 +675,16 @@ function pickTemperature(
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogPrompt({
-        title: `Edit ${agentName} — temperature`,
+        title: `编辑 ${agentName} — 温度`,
         description: () =>
           desc(
-            'Enter a number 0–2, or leave blank for the provider default (typically 1.0).',
+            '输入 0–2 之间的数字，或留空以使用提供商默认值（通常为 1.0）。',
           ),
         value:
           typeof current.temperature === 'number'
             ? String(current.temperature)
             : '',
-        placeholder: 'none',
+        placeholder: '无',
         onConfirm: (value) => {
           const trimmed = value.trim();
           const next: AgentOverrideConfig = { ...current };
@@ -694,8 +693,8 @@ function pickTemperature(
             if (Number.isNaN(parsed) || parsed < 0 || parsed > 2) {
               state.api.ui.toast({
                 variant: 'warning',
-                title: 'Invalid temperature',
-                message: 'Temperature must be a number between 0 and 2.',
+                title: '温度无效',
+                message: '温度必须是 0 到 2 之间的数字。',
               });
               pickTemperature(state, presetName, working, agentName, current);
               return;
@@ -728,10 +727,10 @@ function pickOptions(
       size: 'large',
       onClose: () => state.api.ui.dialog.clear(),
       children: state.api.ui.DialogPrompt({
-        title: `Edit ${agentName} — options (JSON)`,
+        title: `编辑 ${agentName} — 选项（JSON）`,
         description: () =>
           desc(
-            'Provider-specific options as JSON, e.g. {"thinking":{"type":"enabled","budgetTokens":10000}}. Use {} for none.',
+            '提供商特定选项（JSON 格式），例如 {"thinking":{"type":"enabled","budgetTokens":10000}}。留空则使用 {}。',
           ),
         value: currentJson,
         placeholder: '{}',
@@ -743,8 +742,8 @@ function pickOptions(
           } catch {
             state.api.ui.toast({
               variant: 'warning',
-              title: 'Invalid JSON',
-              message: 'Options must be valid JSON.',
+              title: 'JSON 无效',
+              message: '选项必须是合法的 JSON。',
             });
             pickOptions(state, presetName, working, agentName, current);
             return;
@@ -759,7 +758,7 @@ function pickOptions(
           const updated = setAgentOverride(working, agentName, next);
           state.api.ui.toast({
             variant: 'success',
-            title: 'Agent updated',
+            title: '助手已更新',
             message: `${agentName} → ${describeOverride(next)}`,
           });
           editPresetWorkingCopy(state, presetName, updated);
@@ -776,7 +775,7 @@ function describePreset(preset: Preset): string {
   const parts = Object.entries(preset).map(
     ([agent, override]) => `${agent}: ${describeOverride(override)}`,
   );
-  return parts.length > 0 ? parts.join(', ') : '(empty)';
+  return parts.length > 0 ? parts.join(', ') : '（空）';
 }
 
 function describeOverride(override: AgentOverrideConfig): string {
@@ -793,5 +792,5 @@ function describeOverride(override: AgentOverrideConfig): string {
     bits.push(`temp=${override.temperature}`);
   if (override.options && Object.keys(override.options).length > 0)
     bits.push('options');
-  return bits.length > 0 ? bits.join(', ') : '(unset)';
+  return bits.length > 0 ? bits.join(', ') : '（未设置）';
 }

@@ -21,7 +21,7 @@ type UserWaitStore = {
   messageObjectIdentity: WeakMap<object, symbol>;
 };
 
-const STORE_KEY = Symbol.for('oh-my-opencode-slim.user-wait-gate');
+const STORE_KEY = Symbol.for('omos-jx.user-wait-gate');
 
 function getStore(): UserWaitStore {
   const globalWithStore = globalThis as typeof globalThis & {

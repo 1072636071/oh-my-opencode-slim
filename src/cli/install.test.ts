@@ -226,7 +226,7 @@ describe('install skill synchronization error mapping', () => {
 
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     const hasLockErr = calls.some((msg: string) =>
-      msg?.includes('Lock acquisition failed'),
+      msg?.includes('获取锁失败'),
     );
     expect(hasLockErr).toBe(true);
 
@@ -237,11 +237,11 @@ describe('install skill synchronization error mapping', () => {
 
     // Verify summary does not count __lock__ as a failed skill
     const summaryMsg = calls.find((msg: string) =>
-      msg?.includes('Skill synchronization complete'),
+      msg?.includes('技能同步完成'),
     );
     expect(summaryMsg).toBeDefined();
     expect(summaryMsg).toContain(
-      '0 staged, 0 adopted, 0 customized, 0 failed.',
+      '0 个待审阅，0 个已采纳，0 个已定制，0 个失败。',
     );
   });
 
@@ -257,7 +257,7 @@ describe('install skill synchronization error mapping', () => {
 
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     const hasManifestErr = calls.some((msg: string) =>
-      msg?.includes('Manifest write failed'),
+      msg?.includes('清单写入失败'),
     );
     expect(hasManifestErr).toBe(true);
 
@@ -268,11 +268,11 @@ describe('install skill synchronization error mapping', () => {
 
     // Verify summary does not count __manifest__ as a failed skill
     const summaryMsg = calls.find((msg: string) =>
-      msg?.includes('Skill synchronization complete'),
+      msg?.includes('技能同步完成'),
     );
     expect(summaryMsg).toBeDefined();
     expect(summaryMsg).toContain(
-      '0 staged, 0 adopted, 0 customized, 0 failed.',
+      '0 个待审阅，0 个已采纳，0 个已定制，0 个失败。',
     );
   });
 
@@ -288,17 +288,17 @@ describe('install skill synchronization error mapping', () => {
 
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     const hasSkillErr = calls.some((msg: string) =>
-      msg?.includes('Failed: some-custom-skill'),
+      msg?.includes('失败：some-custom-skill'),
     );
     expect(hasSkillErr).toBe(true);
 
     // Verify summary DOES count standard skill failures in the failed count
     const summaryMsg = calls.find((msg: string) =>
-      msg?.includes('Skill synchronization complete'),
+      msg?.includes('技能同步完成'),
     );
     expect(summaryMsg).toBeDefined();
     expect(summaryMsg).toContain(
-      '0 staged, 0 adopted, 0 customized, 1 failed.',
+      '0 个待审阅，0 个已采纳，0 个已定制，1 个失败。',
     );
   });
 
@@ -315,7 +315,7 @@ describe('install skill synchronization error mapping', () => {
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     expect(
       calls.some((msg: string) =>
-        msg?.includes('Staged for review: staged-skill'),
+        msg?.includes('待审阅：staged-skill'),
       ),
     ).toBe(true);
   });
@@ -332,7 +332,7 @@ describe('install skill synchronization error mapping', () => {
 
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     expect(
-      calls.some((msg: string) => msg?.includes('Adopted: adopted-skill')),
+      calls.some((msg: string) => msg?.includes('已采纳：adopted-skill')),
     ).toBe(true);
   });
 
@@ -349,7 +349,7 @@ describe('install skill synchronization error mapping', () => {
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     expect(
       calls.some((msg: string) =>
-        msg?.includes('Customized: customized-skill'),
+        msg?.includes('已定制：customized-skill'),
       ),
     ).toBe(true);
   });
@@ -370,26 +370,26 @@ describe('install skill synchronization error mapping', () => {
     const calls = logSpy.mock.calls.map((call: any[]) => call[0] as string);
     expect(
       calls.some((msg: string) =>
-        msg?.includes('Skipped/Preserved: staged-skill'),
+        msg?.includes('已跳过/保留：staged-skill'),
       ),
     ).toBe(false);
     expect(
       calls.some((msg: string) =>
-        msg?.includes('Skipped/Preserved: adopted-skill'),
+        msg?.includes('已跳过/保留：adopted-skill'),
       ),
     ).toBe(false);
     expect(
       calls.some((msg: string) =>
-        msg?.includes('Skipped/Preserved: customized-skill'),
+        msg?.includes('已跳过/保留：customized-skill'),
       ),
     ).toBe(false);
 
     const summaryMsg = calls.find((msg: string) =>
-      msg?.includes('Skill synchronization complete'),
+      msg?.includes('技能同步完成'),
     );
     expect(summaryMsg).toBeDefined();
     expect(summaryMsg).toContain(
-      '0 skipped/preserved, 1 staged, 1 adopted, 1 customized, 0 failed.',
+      '0 个已跳过/保留，1 个待审阅，1 个已采纳，1 个已定制，0 个失败。',
     );
   });
 

@@ -1,0 +1,19 @@
+# Line endings must be LF for all text files (AGENTS.md「Line endings: LF (Unix)」).
+# `text=auto` + `eol=lf` normalizes to LF in the index and checks out LF on all
+# platforms, so Biome (which enforces LF) passes regardless of core.autocrlf.
+* text=auto eol=lf
+
+# Binary / generated assets must not be normalized.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.tgz binary
+*.tar.gz binary
+*.zip binary
+*.exe binary

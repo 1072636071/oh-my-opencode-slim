@@ -153,7 +153,7 @@ gh run download <run-id> \
 
 gh release create companion-v0.1.3 \
   --title "Companion v0.1.3" \
-  --notes "Manual companion binary release for oh-my-opencode-slim." \
+  --notes "Manual companion binary release for omos-jx." \
   /tmp/companion-v0.1.3-assets/*
 ```
 
@@ -266,7 +266,7 @@ Use release notes based on the actual git diff.
 ```bash
 gh release create v2.0.3 \
   --title "v2.0.3" \
-  --notes-file /tmp/oh-my-opencode-slim-v2.0.3-notes.md
+  --notes-file /tmp/omos-jx-v2.0.3-notes.md
 ```
 
 If a release already exists, update it:
@@ -274,7 +274,7 @@ If a release already exists, update it:
 ```bash
 gh release edit v2.0.3 \
   --title "v2.0.3" \
-  --notes-file /tmp/oh-my-opencode-slim-v2.0.3-notes.md
+  --notes-file /tmp/omos-jx-v2.0.3-notes.md
 ```
 
 Verify:
@@ -295,7 +295,7 @@ npm publish
 After publishing, verify the package version:
 
 ```bash
-npm view oh-my-opencode-slim version
+npm view omos-jx version
 ```
 
 ## 11. Current v2.0.3 release checklist

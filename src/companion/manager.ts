@@ -57,7 +57,7 @@ export function stateFilePath(): string {
     base,
     'opencode',
     'storage',
-    'oh-my-opencode-slim',
+    'omos-jx',
     'companion-state.json',
   );
 }
@@ -72,7 +72,7 @@ function pidFilePath(): string {
     base,
     'opencode',
     'storage',
-    'oh-my-opencode-slim',
+    'omos-jx',
     'companion.pid',
   );
 }
@@ -159,7 +159,7 @@ function defaultBinaryPath(): string {
     base,
     'opencode',
     'storage',
-    'oh-my-opencode-slim',
+    'omos-jx',
     'bin',
     binaryName,
   );

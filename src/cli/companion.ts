@@ -27,9 +27,9 @@ export async function installCompanion(
   const downloadUrl = `https://github.com/${COMPANION_MANIFEST.repo}/releases/download/${COMPANION_MANIFEST.tag}/${archiveName}`;
 
   if (config.dryRun) {
-    console.log(`  [dry-run] Detected companion target: ${target}`);
-    console.log(`  [dry-run] Would download archive: ${downloadUrl}`);
-    console.log(`  [dry-run] Would extract and install to: ${finalBinaryPath}`);
+    console.log(`  [dry-run] 检测到伴侣安装目标：${target}`);
+    console.log(`  [dry-run] 将下载压缩包：${downloadUrl}`);
+    console.log(`  [dry-run] 将解压并安装到：${finalBinaryPath}`);
     return {
       success: true,
       configPath: finalBinaryPath,

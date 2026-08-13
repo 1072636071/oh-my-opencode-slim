@@ -442,16 +442,16 @@ test('orchestrator prompt includes Council Mode block when councillors exist', (
   const agents = createAgents(runtimeFor({ council: councilConfig() }));
   const orchestrator = agents.find((a) => a.name === 'orchestrator');
   const prompt = orchestrator?.config.prompt as string;
-  expect(prompt).toContain('## Council Mode');
+  expect(prompt).toContain('## 集议模式（Council Mode）');
   expect(prompt).toContain("task(subagent_type='councillor-alpha'");
-  expect(prompt).toContain('proceed without it');
+  expect(prompt).toContain('则不带它继续');
 });
 
 test('orchestrator prompt excludes Council Mode when no councillors', () => {
   const agents = createAgents(runtimeFor());
   const orchestrator = agents.find((a) => a.name === 'orchestrator');
   const prompt = orchestrator?.config.prompt as string;
-  expect(prompt).not.toContain('## Council Mode');
+  expect(prompt).not.toContain('## 集议模式（Council Mode）');
 });
 
 describe('isSubagent type guard', () => {
@@ -1304,10 +1304,10 @@ describe('createAgents with malformed disabled_tools', () => {
     // When disabled_tools is malformed (treated as empty array), wait_for_user
     // should be enabled, which is reflected in the prompt text
     expect(orchestrator?.config.prompt).toContain(
-      'call `wait_for_user` as your final tool action',
+      '把 `wait_for_user` 作为你的最后一步工具动作',
     );
     expect(orchestrator?.config.prompt).not.toContain(
-      '`wait_for_user` is disabled',
+      '`wait_for_user` 已被禁用',
     );
   });
 });

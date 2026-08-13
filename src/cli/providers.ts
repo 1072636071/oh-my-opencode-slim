@@ -2,8 +2,7 @@ import { DEFAULT_AGENT_MCPS } from '../config/agent-mcps';
 import { CUSTOM_SKILLS } from './custom-skills';
 import type { InstallConfig } from './types';
 
-const SCHEMA_URL =
-  'https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json';
+const SCHEMA_URL = 'https://unpkg.com/omos-jx@latest/omos-jx.schema.json';
 
 export const GENERATED_PRESETS = ['openai', 'opencode-go'] as const;
 

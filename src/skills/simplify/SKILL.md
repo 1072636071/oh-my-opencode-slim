@@ -1,136 +1,134 @@
 ---
 name: simplify
-description: Simplifies code for clarity without changing behavior. Use for readability, maintainability, and complexity reduction after behavior is understood.
+description: 在不改变行为的前提下为提升清晰度而简化代码。在理解了行为之后，用于提升可读性、可维护性并降低复杂度。英文触发词：simplify, simplify code, code simplification
 ---
 
-# Code Simplification
+# 代码简化（Code Simplification）
 
-## Overview
+## 概述
 
-Simplify code by reducing complexity while preserving exact behavior. The goal is not fewer lines - it's code that is easier to read, understand, modify, and debug. Every simplification must pass a simple test: "Would a new team member understand this faster than the original?"
+通过降低复杂度同时精确保留行为来简化代码。目标不是更少的行数——而是更容易阅读、理解、修改和调试的代码。每一次简化都必须通过一个简单的测试：「新团队成员会比原始代码更快理解这个吗？」
 
-## When to Use
+## 适用时机
 
-- After a feature is working and tests pass, but the implementation feels heavier than it needs to be
-- During code review when readability or complexity issues are flagged
-- When you encounter deeply nested logic, long functions, or unclear names
-- When refactoring code written under time pressure
-- When consolidating related logic scattered across files
-- After merging changes that introduced duplication or inconsistency
+- 在一个功能可用且测试通过之后，但实现感觉比它应该的还要重
+- 在代码评审期间，当可读性或复杂度问题被标记出来时
+- 当你遇到深度嵌套的逻辑、冗长的函数或含义不清的命名时
+- 当重构在时间压力下编写的代码时
+- 当把分散在多个文件中的相关逻辑归并到一起时
+- 在合并了引入重复或不一致的改动之后
 
-**When NOT to use:**
+**不适用时机：**
 
-- Code is already clean and readable - don't simplify for the sake of it
-- You don't understand what the code does yet - comprehend before you simplify
-- The code is performance-critical and the "simpler" version would be measurably slower
-- You're about to rewrite the module entirely - simplifying throwaway code wastes effort
+- 代码已经干净且可读——不要为了简化而简化
+- 你还不理解这段代码在做什么——在简化之前先理解它
+- 代码对性能很关键，而「更简单」的版本会明显变慢
+- 你即将彻底重写这个模块——简化一次性代码是浪费精力
 
-## The Five Principles
+## 五项原则
 
-### 1. Preserve Behavior Exactly
+### 1. 精确保留行为
 
-Don't change what the code does - only how it expresses it. All inputs, outputs, side effects, error behavior, and edge cases must remain identical. If you're not sure a simplification preserves behavior, don't make it.
+不要改变代码做什么——只改变它如何表达。所有输入、输出、副作用、错误行为与边界情况都必须保持一致。如果你不确定某次简化是否保留行为，就不要做。
 
-Before every change, ask:
+在每次改动之前，问：
 
-- Does this produce the same output for every input?
-- Does this maintain the same error behavior?
-- Does this preserve the same side effects and ordering?
-- What proportionate final-state verification will reveal a behavior change?
+- 对每个输入，这是否产生相同的输出？
+- 这是否保持相同的错误行为？
+- 这是否保留相同的副作用与顺序？
+- 哪种相称的最终状态验证能揭示行为变化？
 
-### 2. Follow Project Conventions
+### 2. 遵循项目约定
 
-Simplification means making code more consistent with the codebase, not imposing external preferences.
+简化意味着让代码与代码库更一致，而不是强加外部偏好。
 
-Before simplifying:
+在简化之前：
 
-1. Read `AGENTS.md` / project conventions
-2. Study how neighboring code handles similar patterns
-3. Match the project's style for imports, naming, function style, error handling, and type annotations
+1. 阅读 `AGENTS.md` / 项目约定
+2. 研究邻近代码如何处理相似的模式
+3. 在导入、命名、函数风格、错误处理与类型注解上匹配项目的风格
 
-Simplification that breaks project consistency is not simplification - it's churn.
+破坏项目一致性的简化不是简化——那是折腾（churn）。
 
-### 3. Prefer Clarity Over Cleverness
+### 3. 清晰优先于机巧
 
-Explicit code is better than compact code when the compact version requires a mental pause to parse.
+当紧凑版本需要停下来想一下才能解析时，显式代码优于紧凑代码。
 
-- Replace nested ternaries with readable control flow
-- Replace dense inline transforms with named intermediate steps when they clarify intent
-- Keep helpful names even if they cost a few extra lines
+- 用可读的控制流替换嵌套三元表达式
+- 当稠密的内联变换有助于阐明意图时，用命名的中间步骤替换它们
+- 即使多花几行也要保留有用的命名
 
-### 4. Maintain Balance
+### 4. 保持平衡
 
-Watch for over-simplification:
+警惕过度简化：
 
-- Don't inline away names that carry meaning
-- Don't merge unrelated logic into one larger function
-- Don't remove abstractions that serve testability or extensibility
-- Don't optimize for line count over comprehension
+- 不要内联掉承载意义的命名
+- 不要把无关的逻辑合并进一个更大的函数
+- 不要移除服务于可测试性或可扩展性的抽象
+- 不要为了行数而牺牲可理解性
 
-### 5. Scope to What Changed
+### 5. 限定于改动范围
 
-Default to simplifying recently modified code. Avoid unrelated drive-by refactors unless explicitly asked.
+默认简化最近修改的代码。除非明确要求，避免无关的顺手重构。
 
-## Process
+## 流程
 
-### Step 1: Understand Before Touching
+### 步骤 1：动手之前先理解
 
-Before changing or removing anything, understand why it exists.
+在改动或删除任何东西之前，理解它为什么存在。
 
-Answer:
+回答：
 
-- What is this code's responsibility?
-- What calls it? What does it call?
-- What are the edge cases and error paths?
-- Are there tests that define expected behavior?
-- Why might it have been written this way?
+- 这段代码的职责是什么？
+- 什么调用它？它调用什么？
+- 边界情况与错误路径是什么？
+- 是否有测试定义了期望行为？
+- 它为什么可能以这种方式编写？
 
-If you can't answer these, read more context first.
+如果你回答不了这些，先读更多上下文。
 
-### Step 2: Look for Simplification Opportunities
+### 步骤 2：寻找简化机会
 
-Signals:
+信号：
 
-- Deep nesting
-- Long functions with mixed responsibilities
-- Nested ternaries
-- Boolean flag arguments
-- Repeated conditionals
-- Generic or misleading names
-- Duplicated logic
-- Dead code
-- Wrappers or abstractions that add no value
+- 深度嵌套
+- 职责混杂的冗长函数
+- 嵌套三元表达式
+- 布尔标志参数
+- 重复的条件判断
+- 泛化或误导性的命名
+- 重复的逻辑
+- 死代码
+- 没有带来价值的包装或抽象
 
-### Step 3: Apply Changes Incrementally
+### 步骤 3：增量地应用改动
 
-Make one simplification at a time.
+一次只做一个简化。
 
-For each simplification:
+对每一次简化：
 
-1. Make the change
-2. Use the proportionate final-state verification plan to check preservation
-3. Keep it only when the evidence supports preservation
+1. 做出改动
+2. 使用相称的最终状态验证计划来检查行为是否保留
+3. 仅当证据支持行为保留时才保留它
 
-Separate refactoring from feature work whenever possible.
+尽可能把重构与特性工作分开。
 
-### Step 4: Verify the Result
+### 步骤 4：验证结果
 
-After simplifying, confirm:
+简化之后，确认：
 
-- The code is genuinely easier to understand
-- The diff is clean and reviewable
-- Project conventions still match
-- No behavior, error handling, or side effects changed
+- 代码确实更容易理解
+- diff 干净且可评审
+- 项目约定仍然匹配
+- 行为、错误处理或副作用没有改变
 
-## Guidance for This Repository
+## 本仓库的指引
 
-- Prefer straightforward TypeScript over clever compression
-- Preserve existing runtime behavior, tests, and hooks
-- Favor explicit names and smaller focused helpers when they improve readability
-- Keep refactors tightly scoped to the task or review feedback
+- 优先使用直白的 TypeScript，而不是机巧的压缩写法
+- 保留现有的运行时行为、测试与钩子
+- 当显式命名与更小的聚焦辅助函数能提升可读性时，优先采用它们
+- 让重构严格限定在任务或评审反馈的范围内
 
-## Final-state verification
+## 最终状态验证
 
-Use a proportionate final-state verification plan for the final diff. Run checks
-required by repository and release instructions; add or repeat evidence only
-when the changed scope or a stated uncertainty warrants it.
+对最终的 diff 使用一份相称的最终状态验证计划。运行仓库与发布说明要求的检查；仅当改动的范围或某个已陈述的不确定性证明其必要时，才增加或重复证据。

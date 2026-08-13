@@ -3,7 +3,7 @@ import { appendFile } from 'node:fs/promises';
 import * as os from 'node:os';
 import * as path from 'node:path';
 
-const LOG_PREFIX = 'oh-my-opencode-slim.';
+const LOG_PREFIX = 'omos-jx.';
 const LOG_SUFFIX = '.log';
 const RETENTION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
@@ -13,7 +13,7 @@ type LogSink =
   | { kind: 'stderr' };
 
 const FALLBACK_WARNING =
-  '[oh-my-opencode-slim] file logging unavailable, falling back to stderr';
+  '[omos-jx] file logging unavailable, falling back to stderr';
 
 let loggerGeneration = 0;
 let currentSink: LogSink = { kind: 'uninitialized' };

@@ -22,14 +22,14 @@ export function parseArgs(args: string[]): InstallArgs {
     } else if (arg.startsWith('--skills=')) {
       const mode = arg.split('=')[1] as SkillsArg;
       if (!['yes', 'no', 'force'].includes(mode)) {
-        console.error('Unsupported --skills value: use yes, no, or force');
+        console.error('不支持的 --skills 取值：请使用 yes、no 或 force');
         process.exit(1);
       }
       result.skills = mode;
     } else if (arg.startsWith('--companion=')) {
       const mode = arg.split('=')[1] as CompanionArg;
       if (!['ask', 'yes', 'no'].includes(mode)) {
-        console.error('Unsupported --companion value: use ask, yes, or no');
+        console.error('不支持的 --companion 取值：请使用 ask、yes 或 no');
         process.exit(1);
       }
       result.companion = mode;
@@ -37,7 +37,7 @@ export function parseArgs(args: string[]): InstallArgs {
       const preset = arg.split('=')[1];
       if (!isGeneratedPresetName(preset)) {
         console.error(
-          `Unsupported preset: ${preset}. Available presets: ${getGeneratedPresetNames().join(', ')}`,
+          `不支持的预设：${preset}。可用预设：${getGeneratedPresetNames().join(', ')}`,
         );
         process.exit(1);
       }
@@ -46,7 +46,7 @@ export function parseArgs(args: string[]): InstallArgs {
       const mode = arg.split('=')[1] as BackgroundSubagentsArg;
       if (!['ask', 'yes', 'no'].includes(mode)) {
         console.error(
-          'Unsupported --background-subagents value: use ask, yes, or no',
+          '不支持的 --background-subagents 取值：请使用 ask、yes 或 no',
         );
         process.exit(1);
       }
@@ -70,44 +70,44 @@ export function parseArgs(args: string[]): InstallArgs {
 
 function printHelp(): void {
   console.log(`
-oh-my-opencode-slim installer
+omos-jx 安装器
 
-Usage:
-  bunx oh-my-opencode-slim install [OPTIONS]
-  bunx oh-my-opencode-slim doctor [OPTIONS]
+用法：
+  bunx omos-jx install [选项]
+  bunx omos-jx doctor [选项]
 
-Options:
-  --skills=yes|no|force  Install bundled skills; force replaces existing skill
-                         directories (default: yes)
-  --companion=ask|yes|no Install desktop companion binary and enable config
-                         (default: ask; prompt defaults to no)
-  --preset=<name>        Active generated config preset (default: openai)
+选项：
+  --skills=yes|no|force  安装内置技能；force 会替换已存在的技能目录
+                         （默认：yes）
+  --companion=ask|yes|no 安装桌面伴侣二进制文件并启用配置
+                         （默认：ask；提示默认选择 no）
+  --preset=<名称>        启用的生成配置预设（默认：openai）
   --background-subagents=ask|yes|no
-                          Persist required OpenCode background subagent env
-                          (default: ask; prompt defaults to yes)
-  --background-subagents-target=<path>
-                          Shell startup file to update
-  --no-tui               Non-interactive mode
-  --dry-run              Simulate install without writing files
-  --reset                Force overwrite of existing configuration
-  -h, --help             Show this help message
+                         持久化所需的 OpenCode 后台子代理环境变量
+                         （默认：ask；提示默认选择 yes）
+  --background-subagents-target=<路径>
+                         要更新的 shell 启动文件
+  --no-tui               非交互模式
+  --dry-run              模拟安装而不写入文件
+  --reset                强制覆盖已有配置
+  -h, --help             显示此帮助信息
 
-Doctor options:
-  --json                 Print diagnostics as JSON
+Doctor 选项：
+  --json                 以 JSON 格式输出诊断信息
 
-Available presets: ${getGeneratedPresetNames().join(', ')}
+可用预设：${getGeneratedPresetNames().join(', ')}
 
-The installer generates OpenAI and OpenCode Go presets by default.
-OpenAI is active unless --preset selects another generated preset.
-For the full config reference, see docs/configuration.md.
+安装器默认生成 OpenAI 与 OpenCode Go 预设。
+除非使用 --preset 选择其他生成的预设，否则默认启用 OpenAI。
+完整的配置参考，请参见 docs/configuration.md。
 
-Examples:
-  bunx oh-my-opencode-slim install
-  bunx oh-my-opencode-slim install --no-tui --skills=yes
-  bunx oh-my-opencode-slim install --background-subagents=yes
-  bunx oh-my-opencode-slim install --preset=opencode-go
-  bunx oh-my-opencode-slim install --reset
-  bunx oh-my-opencode-slim doctor
+示例：
+  bunx omos-jx install
+  bunx omos-jx install --no-tui --skills=yes
+  bunx omos-jx install --background-subagents=yes
+  bunx omos-jx install --preset=opencode-go
+  bunx omos-jx install --reset
+  bunx omos-jx doctor
 `);
 }
 
@@ -127,15 +127,15 @@ async function main(): Promise<void> {
     printHelp();
     process.exit(0);
   } else {
-    console.error(`Unknown command: ${args[0]}`);
-    console.error('Run with --help for usage information');
+    console.error(`未知命令：${args[0]}`);
+    console.error('运行 --help 查看用法信息');
     process.exit(1);
   }
 }
 
 if (import.meta.main) {
   main().catch((err) => {
-    console.error('Fatal error:', err);
+    console.error('致命错误：', err);
     process.exit(1);
   });
 }

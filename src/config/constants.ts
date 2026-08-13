@@ -17,6 +17,28 @@ export const SUBAGENT_NAMES = [
 
 export const ALL_AGENT_NAMES = ['orchestrator', ...SUBAGENT_NAMES] as const;
 
+/**
+ * Default 唐风中文 display names for the built-in agents (ADR-030: 允许区 =
+ * 配置层/显示名). Internal registration names stay ASCII (`explorer` etc.);
+ * these are user-facing display names only. Each is prefixed with ASCII `a`
+ * so `createDisplayNameMentionRewriter`'s mention regex keeps a clean
+ * `(?![\w])` boundary after the trailing Han character.
+ *
+ * The `a` prefix also keeps the display name a valid host-facing agent key
+ * even though opencode's `Agent.ID` schema itself accepts arbitrary strings
+ * (see omos-jx issue 04 architecture note).
+ */
+export const DEFAULT_DISPLAY_NAMES: Record<string, string> = {
+  orchestrator: 'a内阁',
+  explorer: 'a司察',
+  oracle: 'a博士',
+  council: 'a集议阁',
+  librarian: 'a掌书郎',
+  designer: 'a绘世',
+  fixer: 'a天工',
+  observer: 'a观象司',
+};
+
 // Agent name type (for use in DEFAULT_MODELS)
 export type AgentName = (typeof ALL_AGENT_NAMES)[number];
 
@@ -26,7 +48,7 @@ export const PROTECTED_AGENTS = new Set(['orchestrator', 'councillor']);
 /**
  * Default models for each agent.
  * All set to undefined so agents follow the global/session model.
- * Users can override per-agent via oh-my-opencode-slim.json agents.<name>.model.
+ * Users can override per-agent via omos-jx.json agents.<name>.model.
  */
 export const DEFAULT_MODELS: Record<AgentName, string | undefined> = {
   orchestrator: undefined,
@@ -56,23 +78,23 @@ export function formatSystemReminder(text: string): string {
 
 export const PHASE_REMINDER = formatSystemReminder(PHASE_REMINDER_TEXT);
 
-export const WRITABLE_FILE_OPERATIONS_RULES = `**File Operations Rules**:
-- Prefer dedicated file tools for normal code work: glob/grep/ast_grep_search for discovery, read for file contents, and edit/write/apply_patch for targeted source changes.
-- Use bash for execution and automation: git, package managers, tests, builds, scripts, diagnostics, and shell-native filesystem operations.
-- Shell is acceptable for bulk or mechanical filesystem changes when it is clearer or safer than many individual edits (for example: truncate generated logs, remove build artifacts, batch rename/move files), especially when the user explicitly asks for that shell operation.
-- Before destructive or broad shell operations, verify the target set and quote paths. Prefer a dry-run/listing first when practical.
-- Do not use cat/head/tail/sed/awk only to read code into context; use read/grep unless a shell pipeline is genuinely the better diagnostic.`;
+export const WRITABLE_FILE_OPERATIONS_RULES = `**文件操作规则**：
+- 常规代码工作优先使用专用文件工具：发现用 glob/grep/ast_grep_search，读取内容用 read，定向源码改动用 edit/write/apply_patch。
+- 用 bash 执行与自动化：git、包管理器、测试、构建、脚本、诊断，以及 shell 原生的文件系统操作。
+- 当批量或机械性的文件系统改动比逐条编辑更清晰、更安全时，允许使用 shell（例如：截断生成的日志、清理构建产物、批量重命名/移动文件），尤其是用户明确要求该 shell 操作时。
+- 在执行破坏性或大范围 shell 操作前，先核对目标集合并给路径加引号。可行时优先先做 dry-run/列出清单。
+- 不要仅用 cat/head/tail/sed/awk 把代码读进上下文；除非 shell 管道确实是更优的诊断手段，否则用 read/grep。`;
 
-export const READONLY_FILE_OPERATIONS_RULES = `**File Operations Rules**:
-- READ-ONLY: inspect and report; do not modify files.
-- Prefer dedicated file tools for codebase inspection: glob/grep/ast_grep_search for discovery and read for file contents.
-- Bash is allowed for non-mutating diagnostics and shell-native inspection when it is the clearest tool, but not for modifying files.
-- Do not use cat/head/tail/sed/awk only to read code into context; use read/grep unless a shell pipeline is genuinely the better diagnostic.`;
+export const READONLY_FILE_OPERATIONS_RULES = `**文件操作规则**：
+- READ-ONLY（只读）：只检查和报告，不修改文件。
+- 代码库检查优先使用专用文件工具：发现用 glob/grep/ast_grep_search，读取内容用 read。
+- 当 bash 是最清晰的工具时，允许用于非变更的诊断和 shell 原生的检查，但不可用于修改文件。
+- 不要仅用 cat/head/tail/sed/awk 把代码读进上下文；除非 shell 管道确实是更优的诊断手段，否则用 read/grep。`;
 
-export const NO_SHELL_READONLY_FILE_OPERATIONS_RULES = `**File Operations Rules**:
-- READ-ONLY: inspect and report; do not modify files.
-- Use glob/grep/ast_grep_search for discovery and read for file contents.
-- Do not use bash or shell commands.`;
+export const NO_SHELL_READONLY_FILE_OPERATIONS_RULES = `**文件操作规则**：
+- READ-ONLY（只读）：只检查和报告，不修改文件。
+- 发现用 glob/grep/ast_grep_search，读取内容用 read。
+- 不要使用 bash 或 shell 命令。`;
 
 // Polling stability
 export const STABLE_POLLS_THRESHOLD = 3;

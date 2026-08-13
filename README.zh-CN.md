@@ -1,8 +1,8 @@
 <div align="center">
   <a href="https://github.com/alvinunreal/oh-my-opencode-slim/stargazers">
-    <img src="img/v2.webp" alt="oh-my-opencode-slim V2 Release" style="border-radius: 10px;">
+    <img src="img/v2.webp" alt="omos-jx V2 Release" style="border-radius: 10px;">
   </a>
-  <h3>✨ oh-my-opencode-slim ✨</h3>
+  <h3>✨ omos-jx ✨</h3>
 
   <p><i>七位神圣存在从代码黎明中现身，各自是不朽的工艺大师，<br>等待你的号令，将混沌锻造成秩序，并构建曾被认为不可能之物。</i></p>
 
@@ -24,7 +24,7 @@
 
 ## 什么是该插件？
 
-oh-my-opencode-slim 是一个用于 OpenCode 的智能体编排插件。它内置了一支专业的智能体团队，可以在同一个编排者（Orchestrator）下，完成侦察代码库、查询最新文档、审查架构、处理 UI 工作以及执行范围明确的实现任务。
+omos-jx 是一个用于 OpenCode 的智能体编排插件。它内置了一支专业的智能体团队，可以在同一个编排者（Orchestrator）下，完成侦察代码库、查询最新文档、审查架构、处理 UI 工作以及执行范围明确的实现任务。
 
 其核心理念非常简单：与其强迫单个模型做所有事情，本插件会将工作的每个部分路由到最适合它的智能体，从而平衡**质量、速度和成本**。Orchestrator 负责规划工作图，将专家作为后台任务派发，并在继续前整合它们的结果。
 
@@ -76,13 +76,13 @@ oh-my-opencode-slim 是一个用于 OpenCode 的智能体编排插件。它内�
 将此提示词复制并粘贴到您的 LLM 智能体中（例如 Claude Code、AmpCode、Cursor 等）：
 
 ```
-Install and configure oh-my-opencode-slim: https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/refs/heads/master/README.md
+Install and configure omos-jx: https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/refs/heads/master/README.md
 ```
 
 ### 手动安装
 
 ```bash
-bunx oh-my-opencode-slim@latest install
+bunx omos-jx@latest install
 ```
 
 ### 从 Master 分支运行
@@ -90,8 +90,8 @@ bunx oh-my-opencode-slim@latest install
 如果您想使用最新代码、方便修复问题，或进行本地开发和贡献，可以使用这种方式：
 
 ```bash
-git clone https://github.com/alvinunreal/oh-my-opencode-slim.git ~/repos/oh-my-opencode-slim
-cd ~/repos/oh-my-opencode-slim
+git clone https://github.com/alvinunreal/oh-my-opencode-slim.git ~/repos/omos-jx
+cd ~/repos/omos-jx
 bun install
 bun run build
 bun dist/cli/index.js install
@@ -101,7 +101,7 @@ bun dist/cli/index.js install
 `plugin` 数组，因此 OpenCode 会从该文件夹加载插件。之后要更新：
 
 ```bash
-cd ~/repos/oh-my-opencode-slim
+cd ~/repos/omos-jx
 git pull
 bun install
 bun run build
@@ -114,7 +114,7 @@ bun run build
 > [!TIP]
 > 根据自己的工作流自由微调模型和智能体。默认预设只是起点；本插件的目标是为用户提供深度灵活性和可定制性。
 
-要在安装期间启用 OpenCode Go，请运行 `bunx oh-my-opencode-slim@latest install --preset=opencode-go`，或在安装后修改 `~/.config/opencode/oh-my-opencode-slim.json` 中的默认预设名称。
+要在安装期间启用 OpenCode Go，请运行 `bunx omos-jx@latest install --preset=opencode-go`，或在安装后修改 `~/.config/opencode/omos-jx.json` 中的默认预设名称。
 
 然后：
 
@@ -128,7 +128,7 @@ bun run build
    ```bash
    opencode models --refresh
    ```
-3. **打开您的插件配置文件**，路径为 `~/.config/opencode/oh-my-opencode-slim.json`
+3. **打开您的插件配置文件**，路径为 `~/.config/opencode/omos-jx.json`
 
 4. **为您要分配的每个智能体更新模型配置**
 
@@ -142,7 +142,7 @@ bun run build
 
 ```jsonc
 {
-  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "$schema": "https://unpkg.com/omos-jx@latest/omos-jx.schema.json",
   "preset": "openai",
   "presets": {
     "openai": {
@@ -557,9 +557,9 @@ Skills 是注入智能体系统提示词的、基于提示词的指令，用于�
 | <img src="img/skills/worktrees.webp" width="120" alt="Worktrees artifact"><br>[`worktrees`](src/skills/worktrees/SKILL.md) | 将 Git worktree 用作安全、隔离的编码通道，适合高风险或并行工作 | `orchestrator` | `work in a worktree` |
 | <img src="img/skills/clonedeps.webp" width="120" alt="Clonedeps artifact"><br>[`clonedeps`](src/skills/clonedeps/SKILL.md) | 在本地克隆依赖源码，供智能体检查库内部实现 | `orchestrator` | `clone dependencies` |
 | <img src="img/skills/reflect.webp" width="120" alt="Reflect artifact"><br>[`reflect`](src/skills/reflect/SKILL.md) | 将重复的工作流摩擦转化为可复用的 Skill、智能体或配置 | `orchestrator` | `/reflect` |
-| <img src="img/skills/oh-my-opencode-slim.webp" width="120" alt="oh-my-opencode-slim artifact"><br>[`oh-my-opencode-slim`](src/skills/oh-my-opencode-slim/SKILL.md) | 配置并安全改进插件设置本身 | `orchestrator` | 请求调整您的设置 |
+| <img src="img/skills/omos-jx.webp" width="120" alt="omos-jx artifact"><br>[`omos-jx`](src/skills/omos-jx/SKILL.md) | 配置并安全改进插件设置本身 | `orchestrator` | 请求调整您的设置 |
 
-Skill 分配即权限授予——智能体只能激活被授予的 Skill。请在 `~/.config/opencode/oh-my-opencode-slim.json` 中通过每个智能体的 `skills` 数组进行配置：显式列表、`"*"` 表示全部，或 `"!skill-name"` 用于拒绝某个 Skill。
+Skill 分配即权限授予——智能体只能激活被授予的 Skill。请在 `~/.config/opencode/omos-jx.json` 中通过每个智能体的 `skills` 数组进行配置：显式列表、`"*"` 表示全部，或 `"!skill-name"` 用于拒绝某个 Skill。
 
 完整文档请参阅 **[Skills](docs/skills.md)**，或浏览图文概览 **[ohmyopencodeslim.com/skills](https://ohmyopencodeslim.com/skills)**。
 
@@ -579,7 +579,7 @@ Skill 分配即权限授予——智能体只能激活被授予的 Skill。请�
 交互式安装期间，安装器会询问是否启用 Companion，并默认选择 `no`。自动化安装可显式启用：
 
 ```bash
-bunx oh-my-opencode-slim@latest install --companion=yes
+bunx omos-jx@latest install --companion=yes
 ```
 
 配置、位置、尺寸和安装详情见 **[Companion](docs/companion.md)**。
@@ -616,7 +616,7 @@ bunx oh-my-opencode-slim@latest install --companion=yes
 | **[项目定制](docs/project-local-customization.md)** | 仓库特定的自定义智能体、提示词覆盖、按智能体分配的 Skill 以及优先级 |
 | **[后台编排](docs/background-orchestration.md)** | 围绕原生后台子智能体构建的调度器优先 Orchestrator 模型 |
 | **[维护者指南](docs/maintainers.md)** | issue 分流规则、标签含义、支持路由和仓库维护工作流 |
-| **[Skills](docs/skills.md)** | `simplify`、`codemap`、`clonedeps`、`deepwork`、`verification-planning`、`reflect`、`worktrees` 和 `oh-my-opencode-slim` 等捆绑技能 |
+| **[Skills](docs/skills.md)** | `simplify`、`codemap`、`clonedeps`、`deepwork`、`verification-planning`、`reflect`、`worktrees` 和 `omos-jx` 等捆绑技能 |
 | **[MCPs](docs/mcps.md)** | `context7`、`gh_grep` 以及每个智能体的 MCP 权限机制 |
 | **[Tools](docs/tools.md)** | `webfetch`、LSP 工具、代码搜索和格式化工具等内置工具能力 |
 

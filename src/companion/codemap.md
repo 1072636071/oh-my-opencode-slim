@@ -11,7 +11,7 @@ The companion system consists of two main components following a **Producer-Cons
 - **Producer (manager.ts)**: `CompanionManager` class
   - Listens to OpenCode session lifecycle events (`session.status`, `session.deleted`)
   - Tracks agent activity per session (orchestrator, fixers, etc.)
-  - Maintains state in a JSON file at `~/.local/share/opencode/storage/oh-my-opencode-slim/companion-state.json`
+  - Maintains state in a JSON file at `~/.local/share/opencode/storage/omos-jx/companion-state.json`
   - Spawns the companion binary process when enabled
   - Implements a locking mechanism for concurrent state writes
 
@@ -40,7 +40,7 @@ interface CompanionSession {
 - State file contains array of active sessions with their current agent activity
 - Binary path determined by:
   - User config (`binaryPath` in companion config)
-  - Default location: `~/.local/share/opencode/storage/oh-my-opencode-slim/bin/`
+  - Default location: `~/.local/share/opencode/storage/omos-jx/bin/`
 
 ### Binary Distribution
 
@@ -141,9 +141,9 @@ interface CompanionConfig {
 
 ### Storage Locations
 
-- **State file**: `~/.local/share/opencode/storage/oh-my-opencode-slim/companion-state.json`
-- **Binary**: `~/.local/share/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion[.exe]`
-- **Metadata**: `~/.local/share/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion.json`
+- **State file**: `~/.local/share/opencode/storage/omos-jx/companion-state.json`
+- **Binary**: `~/.local/share/opencode/storage/omos-jx/bin/oh-my-opencode-slim-companion[.exe]`
+- **Metadata**: `~/.local/share/opencode/storage/omos-jx/bin/oh-my-opencode-slim-companion.json`
 
 ### GitHub Release Artifacts
 

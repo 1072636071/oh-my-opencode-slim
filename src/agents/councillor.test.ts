@@ -24,9 +24,7 @@ describe('createCouncillorAgent', () => {
 
   test('sets default prompt when no custom prompts provided', () => {
     const agent = createCouncillorAgent('test-model');
-    expect(agent.config.prompt).toContain(
-      'councillor in a multi-model council',
-    );
+    expect(agent.config.prompt).toContain('你是多模型集议中的一位 councillor');
   });
 
   test('uses custom prompt when provided', () => {
@@ -43,7 +41,7 @@ describe('createCouncillorAgent', () => {
       undefined,
       customAppendPrompt,
     );
-    expect(agent.config.prompt).toContain('multi-model council');
+    expect(agent.config.prompt).toContain('你是多模型集议中的一位 councillor');
     expect(agent.config.prompt).toContain(customAppendPrompt);
     expect(agent.config.prompt).toContain('Additional instructions here.');
   });

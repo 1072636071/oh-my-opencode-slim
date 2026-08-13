@@ -1,63 +1,57 @@
 ---
 name: reflect
-description: Review recent work, find repeated workflow patterns, and suggest reusable skills, agents, commands, config changes, or playbooks. Use when the user asks to learn from past sessions, improve recurring workflows, or identify what should be turned into reusable agent instructions.
+description: 回顾近期工作，发现重复的工作流模式，并建议可复用的技能、agent、命令、配置改动或剧本（playbook）。当用户要求从过去的会话中学习、改进重复出现的工作流，或识别应转化为可复用 agent 指令的内容时使用。英文触发词：reflect, /reflect, recurring workflows
 ---
 
 # Reflect
 
-Reflect is an orchestrator-only workflow for learning from repeated work. It
-looks back over recent sessions, project notes, and existing agent assets, then
-recommends the smallest useful improvement: a skill, custom agent, command,
-configuration change, prompt rule, documentation playbook, or no change.
+Reflect 是一个用于从重复工作中学习的、仅限 orchestrator 的工作流。它回顾近期的会话、项目笔记与现有 agent 资产，然后建议最小而有用的改进：一个技能、自定义 agent、命令、配置改动、提示词规则、文档剧本，或不做任何改动。
 
-The goal is to identify real repeated friction and suggest practical improvements with evidence.
+目标是识别真正重复出现的摩擦，并基于证据提出切实可行的改进。
 
-## When to Use
+## 适用时机
 
-Use Reflect when the user asks to:
+当用户要求以下事项时使用 Reflect：
 
-- run `/reflect` or `/reflect <focus>`;
-- run `/reflect --sessions` for session archaeology;
-- learn from recent sessions or repeated workflows;
-- find work they keep doing manually;
-- improve their oh-my-opencode-slim setup based on actual usage using oh-my-opencode-slim skill;
-- review whether a recurring process should become a reusable playbook;
-- turn repeated workflow friction into a safer future default.
+- 运行 `/reflect` 或 `/reflect <focus>`；
+- 运行 `/reflect --sessions` 进行会话考古（session archaeology）；
+- 从近期会话或重复的工作流中学习；
+- 找到他们一直在手动做的工作；
+- 基于实际使用情况、用 omos-jx 技能改进他们的 omos-jx 配置；
+- 审查一个重复的流程是否应成为可复用的剧本；
+- 把重复出现的工作流摩擦变成一个更安全的未来默认。
 
-Do not use Reflect for ordinary implementation work, one-off debugging, broad
-architecture review, or speculative agent creation without workflow evidence.
+不要将 Reflect 用于普通的实现工作、一次性的调试、宽泛的架构评审，或没有工作流证据的投机性 agent 创建。
 
-## Session Mode
+## 会话模式（Session Mode）
 
-When the user includes `--sessions` in their reflect command, shift to session
-archaeology: analyze historical OpenCode sessions across all repos to find
-repeated patterns, friction, and improvement opportunities.
+当用户在 reflect 命令中包含 `--sessions` 时，切换到会话考古：跨所有仓库分析历史 OpenCode 会话，以发现重复模式、摩擦与改进机会。
 
-### Session Discovery
+### 会话发现
 
-1. **Load recent sessions** - Query the SQLite database directly:
+1. **加载近期会话** —— 直接查询 SQLite 数据库：
    ```bash
    bun -e "import Database from 'bun:sqlite'; const db = new Database(process.env.HOME + '/.local/share/opencode/opencode.db'); console.log(db.query('SELECT id, directory, title, agent, model, time_created, cost, tokens_input, tokens_output FROM session ORDER BY time_created DESC LIMIT 50').all())"
    ```
-   Adjust `LIMIT 50` to `--last N` if specified.
+   如果指定了 `--last N`，把 `LIMIT 50` 调整为 `--last N`。
 
-   **Session table columns:** `id, directory, title, agent, model, time_created, cost, tokens_input, tokens_output`
+   **会话表列：** `id, directory, title, agent, model, time_created, cost, tokens_input, tokens_output`
 
-2. **Load session messages** - For each session ID, query the message table:
+2. **加载会话消息** —— 对每个会话 ID，查询消息表：
    ```bash
    bun -e "import Database from 'bun:sqlite'; const db = new Database(process.env.HOME + '/.local/share/opencode/opencode.db'); console.log(db.query('SELECT data FROM message WHERE session_id = ?').all('<session_id>'))"
    ```
 
-   **Message table columns:** `id, session_id, time_created, time_updated, data` (data is JSON with role, agent, model, summary, etc.)
+   **消息表列：** `id, session_id, time_created, time_updated, data`（data 是包含 role、agent、model、summary 等的 JSON）
 
-### Per-Session Analysis
+### 逐会话分析
 
-For each session, analyze and produce a structured summary:
+对每个会话，分析并产出一份结构化摘要：
 
 ```json
 {
   "session": "ses_14de9c68effegtZtlATm42wnz7",
-  "project": "/home/user/Projects/oh-my-opencode-slim",
+  "project": "/home/user/Projects/omos-jx",
   "timestamp": "2026-06-10T15:08:45.427Z",
   "goal": "Fix CI failure",
   "success": true,
@@ -76,40 +70,40 @@ For each session, analyze and produce a structured summary:
 }
 ```
 
-**Confidence scoring:**
-- 0.9-1.0: Clear success/failure, obvious patterns
-- 0.7-0.9: Likely outcome, patterns inferred from tool usage
-- 0.5-0.7: Uncertain outcome, limited evidence
-- <0.5: Skip or mark as "needs more evidence"
+**置信度评分：**
+- 0.9-1.0：明确的成功/失败，模式显而易见
+- 0.7-0.9：可能的结果，从工具使用中推断出的模式
+- 0.5-0.7：结果不确定，证据有限
+- <0.5：跳过，或标记为「需要更多证据（needs more evidence）」
 
-### Storage and Caching
+### 存储与缓存
 
-Store session summaries in `~/.config/opencode/oh-my-opencode-slim/reflections/sessions/`.
+把会话摘要存储在 `~/.config/opencode/omos-jx/reflections/sessions/`。
 
-**Cache logic:**
-1. Check if `<session-id>.json` exists in reflections directory
-2. If yes, load it (saves tokens)
-3. If no, analyze session and save summary
-4. Aggregate across all summaries for final report
+**缓存逻辑：**
+1. 检查 reflections 目录中是否存在 `<session-id>.json`
+2. 如果存在，加载它（节省 token）
+3. 如果不存在，分析会话并保存摘要
+4. 汇总所有摘要以生成最终报告
 
-### Aggregation
+### 汇总
 
-After analyzing all sessions, aggregate findings:
+在分析完所有会话之后，汇总发现：
 
-1. **Group by theme** - sessions with similar frictions cluster together
-2. **Count frequency** - "42/50 sessions had repeated grep before editing"
-3. **Rank by impact** - prioritize recommendations that appear most often
-4. **Filter noise** - skip one-off issues, focus on repeated patterns
-5. **Cross-reference** - see if patterns correlate with specific models, agents, or repos
+1. **按主题分组** —— 摩擦相似的会话聚集在一起
+2. **统计频率** ——「50 个会话中有 42 个在编辑前重复 grep」
+3. **按影响排序** —— 优先处理出现最频繁的建议
+4. **过滤噪音** —— 跳过一次性问题，聚焦重复模式
+5. **交叉引用** —— 看模式是否与特定模型、agent 或仓库相关
 
-**Scope categories:**
-- **Global** - applies to all repos (pattern seen in >50% of repos)
-- **Cross-repo** - applies to specific repos where pattern appears
-- **Project-specific** - only relevant to one repo
+**范围类别：**
+- **全局（Global）** —— 适用于所有仓库（模式在 >50% 的仓库中出现）
+- **跨仓库（Cross-repo）** —— 适用于模式出现的特定仓库
+- **项目专属（Project-specific）** —— 仅与一个仓库相关
 
-### Output Format
+### 输出格式
 
-Return a compact report with scope and confidence:
+返回一份带范围与置信度的精简报告：
 
 ```text
 Session Reflection Report
@@ -142,57 +136,50 @@ Needs more evidence
   - Required scope: <what would confirm>
 ```
 
-### Error Handling
+### 错误处理
 
-**Log file issues:**
-- Log doesn't exist → "No OpenCode log found at <path>. Run OpenCode in at least one repo first."
-- Log is empty → "OpenCode log is empty. No sessions to analyze."
+**日志文件问题：**
+- 日志不存在 →「No OpenCode log found at <path>. Run OpenCode in at least one repo first.」
+- 日志为空 →「OpenCode log is empty. No sessions to analyze.」
 
-**Session loading issues:**
-- Session ID not loadable → Skip with warning: "Session <id> could not be loaded, skipping."
-- Session has no messages → Skip: "Session <id> has no messages."
+**会话加载问题：**
+- 会话 ID 无法加载 → 带警告跳过：「Session <id> could not be loaded, skipping.」
+- 会话没有消息 → 跳过：「Session <id> has no messages.」
 
-**Recovery pattern:**
-- Log the failure
-- Continue with remaining sessions
-- Report failures at end: "3 sessions skipped due to load errors"
+**恢复模式：**
+- 记录失败
+- 继续处理剩余会话
+- 在末尾报告失败：「3 sessions skipped due to load errors」
 
-## Core Contract
+## 核心契约
 
-Reflect must be conservative and evidence-driven.
+Reflect 必须保守且以证据为驱动。
 
-Required behavior:
+必须的行为：
 
-- inspect existing assets before suggesting new ones;
-- prefer recent, repeated, user-visible friction over isolated incidents;
-- recommend the smallest useful form;
-- treat "create nothing" as a successful result when evidence is weak;
-- ask before changing prompts, skills, commands, agents, MCP access, or config;
-- avoid duplicating existing assets;
-- explain restart requirements for OpenCode config, prompt, agent, skill, MCP, or
-  plugin changes.
+- 在建议新资产之前检视现有资产；
+- 优先关注近期、重复、用户可见的摩擦，而不是孤立事件；
+- 建议最小而有用的形式；
+- 当证据薄弱时，把「不创建任何东西」当作成功结果；
+- 在改动提示词、技能、命令、agent、MCP 访问或配置之前先询问；
+- 避免重复现有资产；
+- 说明 OpenCode 配置、提示词、agent、技能、MCP 或插件改动的重启要求。
 
-## Evidence Sources
+## 证据来源
 
-Use available evidence in this order:
+按此顺序使用可用的证据：
 
-1. Current conversation and explicit user instructions.
-2. Project-local guidance and memories, such as `AGENTS.md`, `.opencode/`,
-   `.slim/`, notes, checkpoints, task progress files, and codemaps.
-3. Existing skills, commands, agents, prompt overrides, MCP permissions, and
-   oh-my-opencode-slim configuration.
-4. Recent OpenCode logs or session artifacts if they are available and safe to
-   inspect.
-5. External docs only when a proposed workflow depends on a third-party tool or
-   library whose behavior needs confirmation.
+1. 当前对话与明确的用户指令。
+2. 项目本地指引与记忆，如 `AGENTS.md`、`.opencode/`、`.slim/`、笔记、检查点、任务进度文件与代码地图。
+3. 现有的技能、命令、agent、提示词覆盖、MCP 权限与 omos-jx 配置。
+4. 如果可用且可安全检视，近期的 OpenCode 日志或会话产物。
+5. 仅当拟议的工作流依赖于需要确认行为的第三方工具或库时，才使用外部文档。
 
-Respect privacy and safety boundaries. Do not inspect unrelated personal files,
-credentials, private messages, or external accounts unless the user explicitly
-asks and the workflow requires it.
+尊重隐私与安全边界。除非用户明确要求且工作流需要，不要检视无关的个人文件、凭据、私密消息或外部账户。
 
-## Workflow
+## 工作流
 
-Reflect can be triggered directly:
+Reflect 可以直接触发：
 
 ```text
 /reflect
@@ -201,74 +188,63 @@ Reflect can be triggered directly:
 /reflect --sessions --last 100
 ```
 
-With no arguments, review recent work broadly. With arguments, focus the review
-on that workflow area while still checking whether existing assets already cover
-it.
+无参数时，广泛地回顾近期工作。带参数时，把回顾聚焦于该工作流领域，同时仍检查现有资产是否已覆盖它。
 
-### 1. Inventory Existing Assets
+### 1. 清点现有资产
 
-Before proposing anything, identify what already exists:
+在建议任何东西之前，识别已存在什么：
 
-- bundled and user-installed skills;
-- custom agents and their `orchestratorPrompt` guidance;
-- custom commands;
-- prompt overrides and append files;
-- active oh-my-opencode-slim preset, model routing, skills, and MCP permissions;
-- project playbooks, docs, codemaps, and local workflow notes.
+- 内置与用户安装的技能；
+- 自定义 agent 及其 `orchestratorPrompt` 指引；
+- 自定义命令；
+- 提示词覆盖与追加文件；
+- 激活中的 omos-jx 预设、模型路由、技能与 MCP 权限；
+- 项目剧本、文档、代码地图与本地工作流笔记。
 
-If an existing asset already covers the candidate, recommend extending or using
-that asset instead of creating a near-duplicate.
+如果现有资产已覆盖该候选，建议扩展现有资产或使用它，而不是创建近似重复。
 
-### 2. Find Repeated Workflow Patterns
+### 2. 发现重复的工作流模式
 
-Look for repeated signals such as:
+寻找如下重复信号：
 
-- the same command sequence appears across sessions;
-- the user repeatedly asks for the same review, setup, release, or debugging
-  process;
-- the same manual research or context-gathering steps keep recurring;
-- the same specialist routing decision is repeatedly needed;
-- the same project-specific rule is repeatedly re-explained;
-- repeated failures happen because an agent lacks a stable instruction, tool, or
-  permission boundary.
+- 相同的命令序列在多个会话中出现；
+- 用户反复要求相同的评审、设置、发布或调试流程；
+- 相同的手动研究或上下文收集步骤持续重复；
+- 反复需要相同的专家路由决策；
+- 相同的项目专属规则被反复重新解释；
+- 由于某个 agent 缺少稳定的指令、工具或权限边界而反复发生失败。
 
-Strong candidates usually have at least two occurrences, stable inputs, a clear
-output, and a clear stopping condition.
+强候选通常至少出现两次、有稳定的输入、清晰的输出与清晰的停止条件。
 
-### 3. Score Candidates
+### 3. 为候选评分
 
-For each candidate, decide:
+对每个候选，决定：
 
-- **Frequency:** How often has it happened?
-- **Cost:** Does it waste meaningful time, context, money, or attention?
-- **Risk:** Does inconsistent execution cause bugs, regressions, bad decisions,
-  or unsafe changes?
-- **Stability:** Are the inputs and desired output predictable?
-- **Coverage:** Is there already an asset that handles it well?
+- **频率：** 它多久发生一次？
+- **成本：** 它是否浪费有意义的时间、上下文、金钱或注意力？
+- **风险：** 不一致的执行是否会导致 bug、回归、错误决策或不安全的改动？
+- **稳定性：** 输入与期望输出是否可预测？
+- **覆盖率：** 是否已有资产能很好地处理它？
 
-Only recommend creating or changing assets when confidence is high.
+只有当置信度较高时才建议创建或改动资产。
 
-### 4. Choose the Smallest Useful Form
+### 4. 选择最小而有用的形式
 
-Pick the least powerful form that solves the repeated problem:
+挑选解决该重复问题的最轻量形式：
 
-- **Prompt/config rule:** a small behavior change to an existing agent.
-- **Skill:** reusable workflow guidance for a task shape.
-- **Command:** a repeatable manual trigger with stable inputs.
-- **Custom agent:** a distinct specialist lane with clear delegation rules.
-- **MCP/tool permission change:** a safe access adjustment for an existing agent.
-- **Project playbook/doc:** human-readable process guidance when automation is too
-  heavy.
-- **Skip:** weak, one-off, ambiguous, sensitive, or already-covered work.
+- **提示词/配置规则：** 对现有 agent 的一个小的行为改动。
+- **技能：** 针对某种任务形态的可复用工作流指引。
+- **命令：** 一个输入稳定、可重复的手动触发。
+- **自定义 agent：** 一个有清晰委派规则的独立专家轨道。
+- **MCP/工具权限改动：** 对现有 agent 的一次安全访问调整。
+- **项目剧本/文档：** 当自动化过于笨重时的人类可读流程指引。
+- **跳过：** 薄弱、一次性、含糊、敏感或已被覆盖的工作。
 
-Avoid creating custom agents when a prompt rule or skill is enough. Avoid skills
-when a short project playbook is enough. Avoid config changes when the benefit is
-unclear.
+当一条提示词规则或技能就够用时，避免创建自定义 agent。当一份简短的项目剧本就够用时，避免创建技能。当收益不明确时，避免配置改动。
 
-### 5. Propose Before Changing
+### 5. 先提议，再改动
 
-Unless the user explicitly requested a specific edit, present a concise proposal
-before writing files or changing config:
+除非用户明确要求某一特定编辑，否则在写文件或改配置之前先展示一份精简提议：
 
 ```text
 Found 2 strong repeated workflows and 1 weak candidate.
@@ -283,12 +259,11 @@ Skip:
 Proceed with the proposed edits?
 ```
 
-When applying changes, preserve existing user settings and prefer narrow,
-append-only edits.
+应用改动时，保留现有的用户设置，并优先采用狭窄、仅追加（append-only）的编辑。
 
-## Output Format
+## 输出格式
 
-Return a compact report:
+返回一份精简报告：
 
 ```text
 Findings
@@ -304,23 +279,19 @@ Needs more evidence
 - <candidate>: what would make it actionable.
 ```
 
-If nothing qualifies, say:
+如果没有任何符合条件的，就说：
 
 ```text
 No strong repeated workflow found. I would not add or change any reusable assets
 yet.
 ```
 
-## Guardrails
+## 护栏
 
-- Do not manufacture assets to justify the workflow.
-- Do not create overlapping skills or agents.
-- Do not silently change global config, prompts, or permissions.
-- Do not add broad instructions that make agents more eager, expensive, or
-  invasive without a clear benefit.
-- Do not overfit to a single session unless the user explicitly asks for that
-  exact reusable workflow.
-- Do not use private or sensitive material as examples in generated assets.
-- When config, prompt, agent, skill, MCP, or plugin files change, tell the user:
-  "This should apply on the next OpenCode run; restart OpenCode if you need it
-  immediately."
+- 不要制造资产来为工作流辩护。
+- 不要创建重叠的技能或 agent。
+- 不要静默地改动全局配置、提示词或权限。
+- 不要添加让 agent 更急切、更昂贵或更具侵入性的宽泛指令，除非有清晰的好处。
+- 除非用户明确要求某个确切的可用工作流，不要过度拟合单个会话。
+- 不要使用私密或敏感材料作为生成资产中的示例。
+- 当配置、提示词、agent、技能、MCP 或插件文件发生变化时，告诉用户：「This should apply on the next OpenCode run; restart OpenCode if you need it immediately.」

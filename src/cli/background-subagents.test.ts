@@ -208,9 +208,7 @@ describe('configureBackgroundSubagents', () => {
 
         expect(result).toEqual({ enabledNow: true });
         expect(readFileSync(target, 'utf8')).toBe('preserve=true\n');
-        expect(log.mock.calls.join('\n')).toContain(
-          'already enabled in environment',
-        );
+        expect(log.mock.calls.join('\n')).toContain('已在环境中启用');
       } finally {
         log.mockRestore();
       }
@@ -241,9 +239,7 @@ describe('configureBackgroundSubagents', () => {
 
         expect(result).toEqual({ enabledNow: false, configuredTarget: target });
         expect(readFileSync(target, 'utf8')).toContain('OPENCODE_ENABLE_EXA=1');
-        expect(log.mock.calls.join('\n')).not.toContain(
-          'already enabled in environment',
-        );
+        expect(log.mock.calls.join('\n')).not.toContain('已在环境中启用');
       } finally {
         log.mockRestore();
       }
@@ -275,7 +271,7 @@ describe('configureBackgroundSubagents', () => {
         'OPENCODE_ENABLE_EXA=1',
       );
       expect(log.mock.calls.join('\n')).toContain(
-        'Background subagents and Exa websearch enabled',
+        '已启用后台子代理与 Exa 网络搜索',
       );
     } finally {
       process.env.SHELL = originalShell;
@@ -305,9 +301,9 @@ describe('configureBackgroundSubagents', () => {
 
       expect(result).toEqual({ enabledNow: false });
       expect(log.mock.calls.join('\n')).toContain(
-        'Could not write background subagents shell config:',
+        '无法写入后台子代理的 shell 配置：',
       );
-      expect(log.mock.calls.join('\n')).toContain('Add the setting manually');
+      expect(log.mock.calls.join('\n')).toContain('请改为手动添加该设置');
     } finally {
       process.env.SHELL = originalShell;
       process.env.HOME = originalHome;

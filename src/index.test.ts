@@ -93,15 +93,15 @@ describe('plugin tool registration', () => {
     originalEnv = { ...process.env };
     delete process.env.OH_MY_OPENCODE_SLIM_DISABLE;
     process.env.OPENCODE_CONFIG_DIR =
-      '/private/tmp/oh-my-opencode-slim-hitl-empty-config';
+      '/private/tmp/omos-jx-hitl-empty-config';
     process.env.XDG_CONFIG_HOME =
-      '/private/tmp/oh-my-opencode-slim-hitl-empty-xdg';
+      '/private/tmp/omos-jx-hitl-empty-xdg';
     process.env.XDG_DATA_HOME =
-      '/private/tmp/oh-my-opencode-slim-hitl-empty-data';
+      '/private/tmp/omos-jx-hitl-empty-data';
     process.env.XDG_CACHE_HOME =
-      '/private/tmp/oh-my-opencode-slim-hitl-empty-cache';
+      '/private/tmp/omos-jx-hitl-empty-cache';
     process.env.OPENCODE_LOG_DIR =
-      '/private/tmp/oh-my-opencode-slim-hitl-empty-logs';
+      '/private/tmp/omos-jx-hitl-empty-logs';
   });
 
   afterEach(() => {
@@ -128,8 +128,8 @@ describe('plugin tool registration', () => {
 
     const hooks = await plugin({
       client,
-      directory: '/private/tmp/oh-my-opencode-slim-hitl-project',
-      worktree: '/private/tmp/oh-my-opencode-slim-hitl-project',
+      directory: '/private/tmp/omos-jx-hitl-project',
+      worktree: '/private/tmp/omos-jx-hitl-project',
       serverUrl: new URL('http://127.0.0.1:4096'),
     } as never);
 
@@ -162,8 +162,8 @@ describe('plugin tool registration', () => {
 
     const hooks = await plugin({
       client,
-      directory: '/private/tmp/oh-my-opencode-slim-dispose-project',
-      worktree: '/private/tmp/oh-my-opencode-slim-dispose-project',
+      directory: '/private/tmp/omos-jx-dispose-project',
+      worktree: '/private/tmp/omos-jx-dispose-project',
       serverUrl: new URL('http://127.0.0.1:4096'),
     } as never);
 
@@ -184,9 +184,9 @@ describe('plugin tool registration', () => {
       abortCalls.push(path.id);
       return {};
     });
-    const configDir = await mkdtemp('/tmp/oh-my-opencode-slim-phase-2r-');
+    const configDir = await mkdtemp('/tmp/omos-jx-phase-2r-');
     await Bun.write(
-      `${configDir}/oh-my-opencode-slim.json`,
+      `${configDir}/omos-jx.json`,
       JSON.stringify({
         backgroundJobs: {
           wallClockTimeoutMs: 60_000,

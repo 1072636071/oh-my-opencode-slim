@@ -21,7 +21,7 @@ export function getCustomSkillsDir(): string {
  */
 export function installCustomSkill(skill: CustomSkill): boolean {
   console.warn(
-    `[DEPRECATED] installCustomSkill is deprecated and will be removed. Use syncBundledSkillsFromPackage instead.`,
+    `[已弃用] installCustomSkill 已弃用并将被移除。请改用 syncBundledSkillsFromPackage。`,
   );
   try {
     const packageRoot = fileURLToPath(new URL('../..', import.meta.url));
@@ -33,10 +33,7 @@ export function installCustomSkill(skill: CustomSkill): boolean {
     cpSync(sourceDir, targetDir, { recursive: true, force: true });
     return true;
   } catch (error) {
-    console.error(
-      `Failed to install custom skill safely: ${skill.name}`,
-      error,
-    );
+    console.error(`无法安全地安装自定义技能：${skill.name}`, error);
     return false;
   }
 }

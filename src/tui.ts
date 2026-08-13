@@ -16,7 +16,7 @@ import {
 } from './tui-state';
 import { isPluginDisabledByEnv } from './utils/env';
 
-const PLUGIN_NAME = 'oh-my-opencode-slim';
+const PLUGIN_NAME = 'omos-jx';
 const CONFIG_WARNING_COLOR = 'orange';
 const FALLBACK_SIDEBAR_AGENTS = SUBAGENT_NAMES.filter(
   (agent) =>
@@ -114,11 +114,11 @@ function agentRow(
   }
 
   if (modelParts.provider) {
-    detailRows.push(detailRow('provider', modelParts.provider));
+    detailRows.push(detailRow('提供商', modelParts.provider));
   }
-  detailRows.push(detailRow('model', modelParts.model));
+  detailRows.push(detailRow('模型', modelParts.model));
   if (variant) {
-    detailRows.push(detailRow('variant', variant));
+    detailRows.push(detailRow('变体', variant));
   }
 
   return box({ width: '100%', flexDirection: 'column', marginBottom: 1 }, [
@@ -256,7 +256,7 @@ function renderSidebar(
       ),
       configStatusRow,
       box({ width: '100%', marginTop: 1 }, [
-        text({ fg: theme.text }, ['Agents']),
+        text({ fg: theme.text }, ['助手']),
       ]),
       ...getSidebarAgentNames(snapshot).map((agentName) => {
         const model = snapshot.agentModels[agentName] ?? 'pending';
@@ -284,8 +284,8 @@ function buildConfigStatusRow(
       marginBottom: 1,
     },
     [
-      text({ fg: CONFIG_WARNING_COLOR }, ['Config invalid']),
-      text({ fg: theme.textMuted }, ['Run doctor for details']),
+      text({ fg: CONFIG_WARNING_COLOR }, ['配置无效']),
+      text({ fg: theme.textMuted }, ['运行 doctor 查看详情']),
     ],
   );
 }
@@ -339,9 +339,9 @@ function buildPresetCommand(
   snapshotRef: { snapshot: TuiSnapshot },
 ): TuiCommand {
   return {
-    title: 'Switch preset',
+    title: '切换预设',
     value: 'preset',
-    description: 'Switch agent presets at runtime (e.g. /preset cheap)',
+    description: '在运行时切换助手预设（例如 /preset cheap）',
     slash: { name: 'preset' },
     onSelect: () => {
       openPresetManager(api, directoryGetter(), snapshotRef);

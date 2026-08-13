@@ -57,11 +57,10 @@ export const CUSTOM_SKILLS: CustomSkill[] = [
     sourcePath: 'src/skills/reflect',
   },
   {
-    name: 'oh-my-opencode-slim',
-    description:
-      'Configure, customize, and safely improve oh-my-opencode-slim setups',
+    name: 'omos-jx',
+    description: 'Configure, customize, and safely improve omos-jx setups',
     allowedAgents: ['orchestrator'],
-    sourcePath: 'src/skills/oh-my-opencode-slim',
+    sourcePath: 'src/skills/omos-jx',
   },
   {
     name: 'worktrees',

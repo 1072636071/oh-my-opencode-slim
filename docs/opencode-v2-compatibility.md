@@ -1,6 +1,6 @@
 # OpenCode v2 (`opencode2`) Compatibility
 
-oh-my-opencode-slim installs and runs on **both** OpenCode v1 (`opencode`) and
+omos-jx installs and runs on **both** OpenCode v1 (`opencode`) and
 OpenCode v2 (`opencode2`) from a single published package. This document
 explains how the dual-compatibility works and what is supported on each host.
 
@@ -10,7 +10,7 @@ The package's default export is an object:
 
 ```ts
 export default {
-  id: 'oh-my-opencode-slim',
+  id: 'omos-jx',
   server: OhMyOpenCodeLite, // v1 plugin function (PluginInput) => Promise<Hooks>
   setup: createV2Setup(),   // v2 promise-plugin setup (ctx) => Promise<cleanup>
 };
@@ -88,7 +88,7 @@ Add to `~/.config/opencode2/opencode.json`:
 
 ```json
 {
-  "plugin": ["oh-my-opencode-slim@latest"]
+  "plugin": ["omos-jx@latest"]
 }
 ```
 
@@ -96,7 +96,7 @@ For local development, point at the built `dist/server.js` directly:
 
 ```json
 {
-  "plugin": ["/path/to/oh-my-opencode-slim/dist/server.js"]
+  "plugin": ["/path/to/omos-jx/dist/server.js"]
 }
 ```
 
@@ -113,7 +113,7 @@ orchestrator should name explorer, librarian, oracle, designer, fixer.
 ## Configuring models on v2
 
 Agent models are resolved the same way as v1 (per-agent `model` in
-`oh-my-opencode-slim.json`, or inherited from the session/host default). On v2,
+`omos-jx.json`, or inherited from the session/host default). On v2,
 set a working provider+model in your v2 config or the plugin's config file so
 delegated subagents can run.
 
@@ -169,7 +169,7 @@ plugin without v2 adding the corresponding capability:
 - **Interactive `/preset` switcher impossible.** The switcher is a three-level
   v1-TUI UI (`@opentui/solid`). v2 slash commands are template-only (no
   interactive UI, no execute handler). **Workaround:** set `"preset"` in
-  `oh-my-opencode-slim.json` — it applies at plugin load and resolves all agent
+  `omos-jx.json` — it applies at plugin load and resolves all agent
   models correctly.
 - **No programmatic MCP registration.** v2's plugin context has no MCP domain.
   Declare MCPs in `opencode.json` (snippet above).

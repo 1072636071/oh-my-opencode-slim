@@ -5,7 +5,7 @@ Unlike MCPs (which are running servers), skills are **prompt-based instructions*
 injected into an agent's system prompt to guide decisions, workflows, and, when
 relevant, tool use.
 
-Bundled skills are installed by the `oh-my-opencode-slim` installer and safely
+Bundled skills are installed by the `omos-jx` installer and safely
 reconciled on plugin startup/auto-update. Local customizations are preserved;
 new bundled versions for customized skills are staged under
 `~/.config/opencode/.oh-my-opencode-slim/skill-updates/` for manual review.
@@ -33,7 +33,7 @@ broader evidence only when the change's risk or uncertainty warrants it.
 | [`verification-planning`](#verification-planning) | Design project-specific evidence before implementation | `orchestrator` |
 | [`reflect`](#reflect) | Review repeated work and suggest reusable workflow improvements | `orchestrator` |
 | [`worktrees`](#worktrees) | Safe Git worktree lane management | `orchestrator` |
-| [`oh-my-opencode-slim`](#oh-my-opencode-slim) | Plugin configuration and self-improvement guidance | `orchestrator` |
+| [`omos-jx`](#omos-jx) | Plugin configuration and self-improvement guidance | `orchestrator` |
 
 ---
 
@@ -235,11 +235,11 @@ See **[Worktrees](worktrees.md)** for the detailed safety protocol.
 
 ---
 
-## oh-my-opencode-slim
+## omos-jx
 
 **Configure, customize, and safely improve this plugin setup.**
 
-`oh-my-opencode-slim` is an orchestrator-only skill that teaches agents how to
+`omos-jx` is an orchestrator-only skill that teaches agents how to
 configure the plugin itself: model presets, custom agents, agent prompts,
 `orchestratorPrompt` delegation hints, skills, MCP permissions, optional agents,
 and related OpenCode config files.
@@ -256,7 +256,7 @@ changes to take effect.
 Typical requests:
 
 ```text
-Tune my oh-my-opencode-slim models for lower cost.
+Tune my omos-jx models for lower cost.
 Add a custom API reviewer agent.
 Make the Orchestrator more conservative about parallel writer agents.
 Help me configure MCP access for Librarian only.
@@ -272,7 +272,7 @@ This should apply on the next OpenCode run; restart OpenCode if you need it imme
 
 ## Skills Assignment
 
-Control which skills each agent can use in `~/.config/opencode/oh-my-opencode-slim.json` (or `.jsonc`):
+Control which skills each agent can use in `~/.config/opencode/omos-jx.json` (or `.jsonc`):
 
 | Syntax | Meaning |
 |--------|---------|

@@ -53,7 +53,7 @@ const GITHUB_URL = `https://github.com/${GITHUB_REPO}`;
 function printHeader(isUpdate: boolean): void {
   console.log();
   console.log(
-    `${BOLD}oh-my-opencode-slim ${isUpdate ? 'Update' : 'Install'}${RESET}`,
+    `${BOLD}omos-jx ${isUpdate ? '更新' : '安装'}${RESET}`,
   );
   console.log('='.repeat(30));
   console.log();
@@ -99,7 +99,7 @@ async function askToStarRepo(config: InstallConfig): Promise<void> {
 
   console.log();
   const shouldStar = await confirm(
-    `${SYMBOLS.star} Star the repo on GitHub?`,
+    `${SYMBOLS.star} 在 GitHub 上给仓库点个 Star 吗？`,
     true,
   );
   if (!shouldStar) return;
@@ -111,10 +111,10 @@ async function askToStarRepo(config: InstallConfig): Promise<void> {
       ['api', '--silent', '--method', 'PUT', `/user/starred/${GITHUB_REPO}`],
       { stdio: 'ignore', timeout: 10_000 },
     );
-    printSuccess('Thanks for starring! ★');
+    printSuccess('感谢点 Star！★');
   } catch {
     printInfo(
-      `Couldn't star automatically. You can star manually:\n  ${BLUE}${GITHUB_URL}${RESET}`,
+      `无法自动点 Star。您可以手动点：\n  ${BLUE}${GITHUB_URL}${RESET}`,
     );
   }
 }
@@ -127,17 +127,17 @@ async function checkOpenCodeInstalled(): Promise<{
   const installed = await isOpenCodeInstalled();
   if (!installed) {
     const isWindows = process.platform === 'win32';
-    printError('OpenCode is not installed on this system.');
-    printInfo('Install it with:');
+    printError('此系统未安装 OpenCode。');
+    printInfo('可通过以下方式安装：');
     if (isWindows) {
       console.log(
         `     ${BLUE}powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://opencode.ai/install.ps1 | iex"${RESET}`,
       );
       console.log();
-      printInfo('Or with winget:');
+      printInfo('或使用 winget：');
       console.log(`     ${BLUE}winget install opencode${RESET}`);
       console.log();
-      printInfo('Or if already installed, add it to your PATH:');
+      printInfo('若已安装，请将其加入 PATH：');
       console.log(
         `     ${BLUE}setx PATH "%PATH%;%LOCALAPPDATA%\\Programs\\opencode"${RESET}`,
       );
@@ -146,7 +146,7 @@ async function checkOpenCodeInstalled(): Promise<{
         `     ${BLUE}curl -fsSL https://opencode.ai/install | bash${RESET}`,
       );
       console.log();
-      printInfo('Or if already installed, add it to your PATH:');
+      printInfo('若已安装，请将其加入 PATH：');
       console.log(`     ${BLUE}export PATH="$HOME/.local/bin:$PATH"${RESET}`);
       console.log(
         `     ${BLUE}export PATH="$HOME/.opencode/bin:$PATH"${RESET}`,
@@ -158,7 +158,7 @@ async function checkOpenCodeInstalled(): Promise<{
   const path = getOpenCodePath();
   const detectedVersion = version ?? '';
   const pathInfo = path ? ` (${DIM}${path}${RESET})` : '';
-  printSuccess(`OpenCode ${detectedVersion} detected${pathInfo}`);
+  printSuccess(`检测到 OpenCode ${detectedVersion}${pathInfo}`);
   return { ok: true, version: version ?? undefined, path: path ?? undefined };
 }
 
@@ -173,7 +173,7 @@ export async function configureBackgroundSubagents(
   );
   if (backgroundSubagentsEnabled && exaEnabled) {
     printSuccess(
-      'OpenCode background subagents and Exa websearch already enabled in environment',
+      'OpenCode 后台子代理与 Exa 网络搜索已在环境中启用',
     );
     return { enabledNow: true };
   }
@@ -184,13 +184,13 @@ export async function configureBackgroundSubagents(
       : detectBackgroundSubagentsTarget();
 
   if (config.backgroundSubagents === 'no') {
-    printInfo('OpenCode background subagents shell setup skipped.');
+    printInfo('已跳过 OpenCode 后台子代理的 shell 配置。');
     console.log(manualBackgroundSubagentsInstructions({ targetPath: target }));
     return { enabledNow: false };
   }
 
   if (!target) {
-    printInfo('No safe shell startup file detected.');
+    printInfo('未检测到安全的 shell 启动文件。');
     console.log(manualBackgroundSubagentsInstructions());
     return { enabledNow: false };
   }
@@ -199,16 +199,16 @@ export async function configureBackgroundSubagents(
 
   if (config.dryRun) {
     printInfo(
-      'Dry run mode - background subagents block that would be written:',
+      '干跑模式 - 将写入的后台子代理代码块如下：',
     );
-    console.log(`Target: ${target}`);
+    console.log(`目标：${target}`);
     console.log(`\n${block}\n`);
     return { enabledNow: false, configuredTarget: target };
   }
 
   if (config.backgroundSubagents === 'ask') {
     if (!process.stdin.isTTY) {
-      printInfo('Skipped background subagents shell setup in non-TTY mode.');
+      printInfo('非 TTY 模式下已跳过后台子代理的 shell 配置。');
       console.log(
         manualBackgroundSubagentsInstructions({ targetPath: target }),
       );
@@ -217,17 +217,17 @@ export async function configureBackgroundSubagents(
 
     console.log();
     printInfo(
-      'V2 requires OpenCode background subagents for default orchestration.',
+      'V2 需要 OpenCode 后台子代理以支持默认编排。',
     );
     printInfo(
-      `The installer can add the required environment exports to ${target}.`,
+      `安装器可以将所需的环境变量导出写入 ${target}。`,
     );
     const shouldWrite = await confirm(
-      'Enable background subagents and Exa websearch now?',
+      '现在启用后台子代理与 Exa 网络搜索吗？',
       true,
     );
     if (!shouldWrite) {
-      printInfo('Skipped background subagents shell setup.');
+      printInfo('已跳过后台子代理的 shell 配置。');
       console.log(
         manualBackgroundSubagentsInstructions({ targetPath: target }),
       );
@@ -239,14 +239,14 @@ export async function configureBackgroundSubagents(
     writeBackgroundSubagentsBlock(target);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    printError(`Could not write background subagents shell config: ${message}`);
-    printInfo('Add the setting manually instead:');
+    printError(`无法写入后台子代理的 shell 配置：${message}`);
+    printInfo('请改为手动添加该设置：');
     console.log(manualBackgroundSubagentsInstructions({ targetPath: target }));
     return { enabledNow: false };
   }
 
   printSuccess(
-    `Background subagents and Exa websearch enabled ${SYMBOLS.arrow} ${DIM}${target}${RESET}`,
+    `已启用后台子代理与 Exa 网络搜索 ${SYMBOLS.arrow} ${DIM}${target}${RESET}`,
   );
   return { enabledNow: false, configuredTarget: target };
 }
@@ -261,7 +261,7 @@ export async function shouldInstallCompanion(
 
   if (config.dryRun) {
     printInfo(
-      'Dry run mode - would ask to install the desktop companion (default: no).',
+      '干跑模式 - 原会询问是否安装桌面伴侣（默认：否）。',
     );
     config.companion = 'no';
     return false;
@@ -269,22 +269,22 @@ export async function shouldInstallCompanion(
 
   if (!process.stdin.isTTY) {
     printInfo(
-      'Skipped desktop companion prompt in non-TTY mode. Use --companion=yes to install it.',
+      '非 TTY 模式下已跳过桌面伴侣的询问。使用 --companion=yes 来安装它。',
     );
     config.companion = 'no';
     return false;
   }
 
   console.log();
-  printInfo('The optional desktop companion shows live agent activity.');
+  printInfo('可选桌面伴侣可实时显示助手活动。');
   const shouldInstall = await confirm(
-    'Install and enable the desktop companion?',
+    '安装并启用桌面伴侣吗？',
     false,
   );
   config.companion = shouldInstall ? 'yes' : 'no';
 
   if (!shouldInstall) {
-    printInfo('Desktop companion install skipped.');
+    printInfo('已跳过桌面伴侣安装。');
   }
 
   return shouldInstall;
@@ -295,7 +295,7 @@ function handleStepResult(
   successMsg: string,
 ): boolean {
   if (!result.success) {
-    printError(`Failed: ${result.error}`);
+    printError(`失败：${result.error}`);
     return false;
   }
   printSuccess(
@@ -307,14 +307,14 @@ function handleStepResult(
 function handleOptionalCompanionResult(result: ConfigMergeResult): void {
   if (result.success) {
     printSuccess(
-      `Companion installed ${SYMBOLS.arrow} ${DIM}${result.configPath}${RESET}`,
+      `已安装桌面伴侣 ${SYMBOLS.arrow} ${DIM}${result.configPath}${RESET}`,
     );
     return;
   }
 
-  printWarning(`Desktop companion install skipped: ${result.error}`);
+  printWarning(`已跳过桌面伴侣安装：${result.error}`);
   printInfo(
-    'The desktop companion is optional; continuing plugin installation without it.',
+    '桌面伴侣是可选的；插件安装将继续进行（不含桌面伴侣）。',
   );
 }
 
@@ -333,77 +333,77 @@ async function runInstall(config: InstallConfig): Promise<number> {
 
   let step = 1;
 
-  printStep(step++, totalSteps, 'Checking OpenCode installation...');
+  printStep(step++, totalSteps, '正在检查 OpenCode 安装...');
   if (config.dryRun) {
-    printInfo('Dry run mode - skipping OpenCode check');
+    printInfo('干跑模式 - 跳过 OpenCode 检查');
   } else {
     const { ok } = await checkOpenCodeInstalled();
     if (!ok) return 1;
   }
-  printStep(step++, totalSteps, 'Adding oh-my-opencode-slim plugin...');
+  printStep(step++, totalSteps, '正在添加 omos-jx 插件...');
   if (config.dryRun) {
-    printInfo('Dry run mode - skipping plugin installation');
+    printInfo('干跑模式 - 跳过插件安装');
   } else {
     const pluginResult = await addPluginToOpenCodeConfig();
-    if (!handleStepResult(pluginResult, 'Plugin added')) return 1;
+    if (!handleStepResult(pluginResult, '插件已添加')) return 1;
   }
 
-  printStep(step++, totalSteps, 'Adding TUI version badge...');
+  printStep(step++, totalSteps, '正在添加 TUI 版本徽标...');
   if (config.dryRun) {
-    printInfo('Dry run mode - skipping TUI plugin installation');
+    printInfo('干跑模式 - 跳过 TUI 插件安装');
   } else {
     const tuiResult = await addPluginToOpenCodeTuiConfig();
     if (!tuiResult.success) {
-      printInfo(`Skipped TUI badge: ${tuiResult.error}`);
+      printInfo(`已跳过 TUI 徽标：${tuiResult.error}`);
     } else {
-      handleStepResult(tuiResult, 'TUI badge added');
+      handleStepResult(tuiResult, 'TUI 徽标已添加');
     }
   }
 
-  printStep(step++, totalSteps, 'Warming OpenCode plugin cache...');
+  printStep(step++, totalSteps, '正在预热 OpenCode 插件缓存...');
   if (config.dryRun) {
-    printInfo('Dry run mode - skipping cache warm-up');
+    printInfo('干跑模式 - 跳过缓存预热');
   } else {
     const cacheResult = await warmOpenCodePluginCache();
     if (cacheResult === null) {
-      printInfo('Local development install - cache warm-up not required');
+      printInfo('本地开发安装 - 无需预热缓存');
     } else if (!cacheResult.success) {
-      printInfo(`Skipped cache warm-up: ${cacheResult.error}`);
+      printInfo(`已跳过缓存预热：${cacheResult.error}`);
     } else {
-      handleStepResult(cacheResult, 'OpenCode cache warmed');
+      handleStepResult(cacheResult, 'OpenCode 缓存已预热');
     }
   }
 
-  printStep(step++, totalSteps, 'Disabling OpenCode default agents...');
+  printStep(step++, totalSteps, '正在禁用 OpenCode 默认助手...');
   if (config.dryRun) {
-    printInfo('Dry run mode - skipping agent disabling');
+    printInfo('干跑模式 - 跳过禁用助手');
   } else {
     const agentResult = disableDefaultAgents();
-    if (!handleStepResult(agentResult, 'Default agents disabled')) return 1;
+    if (!handleStepResult(agentResult, '默认助手已禁用')) return 1;
   }
 
-  printStep(step++, totalSteps, 'Enabling OpenCode LSP integration...');
+  printStep(step++, totalSteps, '正在启用 OpenCode LSP 集成...');
   if (config.dryRun) {
-    printInfo('Dry run mode - skipping LSP configuration');
+    printInfo('干跑模式 - 跳过 LSP 配置');
   } else {
     const lspResult = enableLspByDefault();
-    if (!handleStepResult(lspResult, 'LSP enabled')) return 1;
+    if (!handleStepResult(lspResult, 'LSP 已启用')) return 1;
   }
 
-  printStep(step++, totalSteps, 'Configuring OpenCode background subagents...');
+  printStep(step++, totalSteps, '正在配置 OpenCode 后台子代理...');
   const backgroundSubagents = await configureBackgroundSubagents(config);
 
   if (companionInstall) {
-    printStep(step++, totalSteps, 'Installing desktop companion binary...');
+    printStep(step++, totalSteps, '正在安装桌面伴侣二进制文件...');
     const companionResult = await installCompanion(config);
     handleOptionalCompanionResult(companionResult);
     if (!companionResult.success) config.companion = 'no';
   }
 
-  printStep(step++, totalSteps, 'Writing oh-my-opencode-slim configuration...');
+  printStep(step++, totalSteps, '正在写入 omos-jx 配置...');
   if (config.dryRun) {
     const liteConfig = generateLiteConfig(config);
-    printInfo('Dry run mode - configuration that would be written:');
+    printInfo('干跑模式 - 将写入的配置如下：');
     console.log(`\n${JSON.stringify(liteConfig, null, 2)}\n`);
   } else {
     const configPath = getExistingLiteConfigPath();
@@ -411,8 +411,8 @@ async function runInstall(config: InstallConfig): Promise<number> {
 
     if (configExists && !config.reset) {
       printInfo(
-        `Configuration already exists at ${configPath}. ` +
-          'Use --reset to overwrite.',
+        `配置已存在于 ${configPath}。` +
+          '请使用 --reset 覆盖。',
       );
     } else {
       const liteResult = writeLiteConfig(
@@ -422,7 +422,7 @@ async function runInstall(config: InstallConfig): Promise<number> {
       if (
         !handleStepResult(
           liteResult,
-          configExists ? 'Config reset' : 'Config written',
+          configExists ? '配置已重置' : '配置已写入',
         )
       )
         return 1;
@@ -431,9 +431,9 @@ async function runInstall(config: InstallConfig): Promise<number> {
 
   // Install custom skills if requested
   if (config.installCustomSkills) {
-    printStep(step++, totalSteps, 'Synchronizing custom skills...');
+    printStep(step++, totalSteps, '正在同步自定义技能...');
     if (config.dryRun) {
-      printInfo('Dry run mode - would synchronize custom skills:');
+      printInfo('干跑模式 - 将同步的自定义技能如下：');
       for (const skill of CUSTOM_SKILLS) {
         printInfo(`  - ${skill.name}`);
       }
@@ -454,38 +454,38 @@ async function runInstall(config: InstallConfig): Promise<number> {
 
         if (result.installed.length > 0) {
           for (const skill of result.installed) {
-            printSuccess(`Installed/Updated: ${skill}`);
+            printSuccess(`已安装/更新：${skill}`);
           }
         }
         if (preservedSkills.length > 0) {
           for (const skill of preservedSkills) {
-            printInfo(`Skipped/Preserved: ${skill}`);
+            printInfo(`已跳过/保留：${skill}`);
           }
         }
         if (result.failed.length > 0) {
           for (const skill of result.failed) {
             if (skill === '__lock__') {
-              printError('Lock acquisition failed');
+              printError('获取锁失败');
             } else if (skill === '__manifest__') {
-              printError('Manifest write failed');
+              printError('清单写入失败');
             } else {
-              printError(`Failed: ${skill}`);
+              printError(`失败：${skill}`);
             }
           }
         }
         if (result.staged.length > 0) {
           for (const skill of result.staged) {
-            printInfo(`Staged for review: ${skill}`);
+            printInfo(`待审阅：${skill}`);
           }
         }
         if (result.adopted.length > 0) {
           for (const skill of result.adopted) {
-            printInfo(`Adopted: ${skill}`);
+            printInfo(`已采纳：${skill}`);
           }
         }
         if (result.customized.length > 0) {
           for (const skill of result.customized) {
-            printInfo(`Customized: ${skill}`);
+            printInfo(`已定制：${skill}`);
           }
         }
 
@@ -493,40 +493,40 @@ async function runInstall(config: InstallConfig): Promise<number> {
           (skill) => skill !== '__lock__' && skill !== '__manifest__',
         );
         printSuccess(
-          `Skill synchronization complete: ` +
-            `${result.installed.length} installed/updated, ` +
-            `${preservedSkills.length} skipped/preserved, ` +
-            `${result.staged.length} staged, ` +
-            `${result.adopted.length} adopted, ` +
-            `${result.customized.length} customized, ` +
-            `${realFailed.length} failed.`,
+          `技能同步完成：` +
+            `${result.installed.length} 个已安装/更新，` +
+            `${preservedSkills.length} 个已跳过/保留，` +
+            `${result.staged.length} 个待审阅，` +
+            `${result.adopted.length} 个已采纳，` +
+            `${result.customized.length} 个已定制，` +
+            `${realFailed.length} 个失败。`,
         );
       } catch (err) {
-        printError(`Failed to synchronize custom skills: ${err}`);
+        printError(`同步自定义技能失败：${err}`);
       }
     }
   }
 
   const statusMsg = isUpdate
-    ? 'Configuration updated!'
-    : 'Installation complete!';
+    ? '配置已更新！'
+    : '安装完成！';
   console.log(`${SYMBOLS.star} ${BOLD}${GREEN}${statusMsg}${RESET}`);
   console.log();
-  console.log(`${BOLD}Next steps:${RESET}`);
+  console.log(`${BOLD}后续步骤：${RESET}`);
   console.log();
 
   const configPath = getExistingLiteConfigPath();
 
-  console.log('  1. Log in to the provider(s) you want to use:');
+  console.log('  1. 登录您想使用的提供商：');
   console.log(`     ${BLUE}$ opencode auth login${RESET}`);
   console.log();
-  console.log('  2. Refresh the models OpenCode can see:');
+  console.log('  2. 刷新 OpenCode 可见的模型：');
   console.log(`     ${BLUE}$ opencode models --refresh${RESET}`);
   console.log();
-  console.log('  3. Review your generated config:');
+  console.log('  3. 查看生成的配置：');
   console.log(`     ${BLUE}${configPath}${RESET}`);
   console.log();
-  console.log('  4. Start OpenCode:');
+  console.log('  4. 启动 OpenCode：');
   if (backgroundSubagents.enabledNow) {
     console.log(`     ${BLUE}$ opencode${RESET}`);
   } else if (backgroundSubagents.configuredTarget) {
@@ -535,7 +535,7 @@ async function runInstall(config: InstallConfig): Promise<number> {
     );
     console.log(`     ${BLUE}$ opencode${RESET}`);
     console.log(
-      `     ${DIM}Or restart your terminal before running opencode.${RESET}`,
+      `     ${DIM}或在运行 opencode 前重启您的终端。${RESET}`,
     );
   } else {
     console.log(
@@ -543,16 +543,16 @@ async function runInstall(config: InstallConfig): Promise<number> {
     );
   }
   console.log();
-  console.log('  5. Verify the agents are responding:');
+  console.log('  5. 验证助手是否正常响应：');
   console.log(`     ${BLUE}> ping all agents${RESET}`);
   console.log();
 
   const modelsInfo =
     config.preset && config.preset !== 'openai'
-      ? `Generated OpenAI and OpenCode Go presets; ${config.preset} is active.`
-      : 'Generated OpenAI and OpenCode Go presets; OpenAI is active by default.';
+      ? `已生成 OpenAI 与 OpenCode Go 预设；当前启用 ${config.preset}。`
+      : '已生成 OpenAI 与 OpenCode Go 预设；默认启用 OpenAI。';
   console.log(`${modelsInfo}`);
-  const altProviders = 'For the full configuration reference, see:';
+  const altProviders = '完整的配置参考，请参见：';
   console.log(altProviders);
   const docsUrl =
     'https://github.com/alvinunreal/oh-my-opencode-slim/' +

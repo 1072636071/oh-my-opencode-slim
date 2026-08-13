@@ -1,32 +1,27 @@
 ---
 name: worktrees
-description: Manage Git worktrees as OMO safe isolated coding lanes for complex, risky, or parallel work.
+description: 将 Git worktree（工作树）作为 OMO 安全的隔离编码轨道（lane）来管理，用于复杂、有风险或并行的工作。英文触发词：worktrees, git worktree, isolated coding lanes
 ---
 
-# Worktrees Orchestration Protocol
+# Worktrees 编排协议
 
-The `worktrees` skill provides an opinionated, safe orchestration protocol for
-managing Git worktrees as isolated coding lanes. Its value is giving the Orchestrator a consistent OMO workflow for parallel agents, risky experiments, integration review, and cleanup.
+`worktrees` 技能为把 Git worktree 作为隔离编码轨道来管理提供了一套有主见、安全可靠的编排协议。其价值在于为 Orchestrator 提供一致的 OMO 工作流，用于并行 agent、有风险的实验、集成评审与清理。
 
-## Core Contract
+## 核心契约
 
-This is an **orchestrator-only** workflow. Other specialists such as `@fixer`
-or `@designer` can be assigned tasks inside a worktree lane, but the
-Orchestrator owns lane planning, branch/path selection, file ownership,
-delegation, diff validation, integration, and cleanup.
+这是一个**仅限 orchestrator** 的工作流。其他专家如 `@fixer` 或 `@designer` 可以在某个 worktree 轨道内被分配任务，但 Orchestrator 拥有轨道规划、分支/路径选择、文件所有权、委派、diff 验证、集成与清理的职责。
 
-All worktrees reside under the default path:
+所有 worktree 都位于默认路径之下：
 
 ```text
 .slim/worktrees/<slug>/
 ```
 
-Do not create worktrees as sibling directories of the main repository.
+不要把 worktree 创建为主仓库的兄弟目录。
 
-### State Tracking (`.slim/worktrees.json`)
+### 状态追踪（`.slim/worktrees.json`）
 
-Use the optional local metadata manifest `.slim/worktrees.json` to maintain
-structural tracking:
+使用可选的本地元数据清单 `.slim/worktrees.json` 来维护结构追踪：
 
 ```json
 {
@@ -48,46 +43,36 @@ structural tracking:
 }
 ```
 
-If `.slim/worktrees.json` does not exist, create it when initializing a lane,
-and keep it updated as lanes are transitioned, integrated, or pruned. Treat it
-as local workflow metadata by default; ask before making it part of a committed
-project convention.
+如果 `.slim/worktrees.json` 不存在，在初始化一个轨道时创建它，并在轨道被转换、集成或剪除时保持其更新。默认把它视为本地工作流元数据；在让它成为已提交的项目约定的一部分之前先询问。
 
 ---
 
-## Safety Guidelines
+## 安全指南
 
-Before executing any Git mutation command, the Orchestrator must observe the
-following guards:
+在执行任何 Git 变更命令之前，Orchestrator 必须遵守以下守卫：
 
-### 1. Pre-Flight Checklist
-- Confirm the current directory is inside a Git repository.
-- Check the current branch, base branch, and dirty/uncommitted state.
-- Inspect the output of `git worktree list` to avoid path or branch conflicts.
-- Ensure the branch name (e.g. `omos/<slug>` or custom project convention) does not already exist locally or on remote.
-- Ensure `.slim/worktrees/` is ignored by Git before creating nested worktrees.
+### 1. 起飞前检查清单
+- 确认当前目录位于一个 Git 仓库内。
+- 检查当前分支、基础分支，以及脏/未提交状态。
+- 检查 `git worktree list` 的输出，以避免路径或分支冲突。
+- 确保分支名（如 `omos/<slug>` 或自定义的项目约定）在本地或远程尚不存在。
+- 在创建嵌套 worktree 之前，确保 `.slim/worktrees/` 已被 Git 忽略。
 
-### 2. Mandatory User Confirmation
-You must seek explicit user confirmation before executing:
-- `git worktree add` or `git worktree remove`
-- Branch creation, deletion, or renaming
-- Merges, rebases, or cherry-picks
-- `git prune` or `git worktree prune`
-- Destructive commands (e.g., `git reset --hard`, `git clean`, `git push --force`, or removing a dirty worktree directory).
+### 2. 强制用户确认
+在执行以下操作之前，你必须寻求明确的用户确认：
+- `git worktree add` 或 `git worktree remove`
+- 分支的创建、删除或重命名
+- 合并（merge）、变基（rebase）或精选提交（cherry-pick）
+- `git prune` 或 `git worktree prune`
+- 破坏性命令（如 `git reset --hard`、`git clean`、`git push --force`，或删除一个脏 worktree 目录）。
 
-Never execute destructive commands, delete branches, remove dirty worktrees, or
-clean uncommitted changes without explicit user confirmation for that exact
-operation.
+未经用户对该确切操作的明确确认，绝不要执行破坏性命令、删除分支、移除脏 worktree，或清理未提交的改动。
 
-### 3. Ignore File Setup
+### 3. 忽略文件设置
 
-Before creating or cleaning lanes, inspect existing `.gitignore` and `.ignore`.
-Update the managed block in place when present; otherwise append it. Add only
-the missing exact lines below, never duplicate entries or modify unrelated
-rules. These blocks keep lane artifacts git-local while the `.ignore` allowlist
-keeps them readable to OpenCode.
+在创建或清理轨道之前，检查现有的 `.gitignore` 与 `.ignore`。存在受管理块时原地更新它；否则追加它。只添加下面缺失的精确行，绝不重复条目或修改无关的规则。这些块让轨道产物保持 git 本地化，而 `.ignore` 白名单让 OpenCode 能读取它们。
 
-`.gitignore`:
+`.gitignore`：
 
 ```gitignore
 # BEGIN oh-my-opencode-slim worktrees
@@ -96,7 +81,7 @@ keeps them readable to OpenCode.
 # END oh-my-opencode-slim worktrees
 ```
 
-`.ignore`:
+`.ignore`：
 
 ```ignore
 # BEGIN oh-my-opencode-slim worktrees
@@ -109,65 +94,55 @@ keeps them readable to OpenCode.
 
 ---
 
-## Workflow Guide
+## 工作流指南
 
-### Phase 1: Planning & Setup
-1. Identify the task scope and determine a short `<slug>` for the worktree.
-2. Formulate a branch name. Default to `omos/<slug>` unless project/user conventions dictate otherwise.
-3. Validate repository safety. Ask the user for confirmation to initialize the lane.
-4. Before creating the lane, ensure the managed ignore blocks are present using
-   the Ignore File Setup rules above.
-5. Run:
+### 阶段 1：规划与设置
+1. 识别任务范围并为 worktree 确定一个简短的 `<slug>`。
+2. 拟定一个分支名。除非项目/用户约定另有规定，默认使用 `omos/<slug>`。
+3. 验证仓库安全性。请求用户确认以初始化该轨道。
+4. 在创建轨道之前，使用上面的「忽略文件设置」规则确保受管理的忽略块存在。
+5. 运行：
    ```bash
    git worktree add -b <branch-name> .slim/worktrees/<slug> <base-commit/branch>
    ```
-6. Register the metadata in `.slim/worktrees.json`.
+6. 在 `.slim/worktrees.json` 中登记元数据。
 
-### Phase 2: Execution & Delegation
-1. Run all sub-agents with their working directory set strictly to the worktree
-   path, such as `.slim/worktrees/<slug>`.
-2. Do not modify the main checkout for lane work. Keep build, test, and edit
-   operations isolated inside the lane.
-3. Track file or folder ownership per lane to avoid merge conflicts between
-   parallel agents.
-4. Commit progress within the worktree only when the user asked for commits or
-   approved local checkpoint commits.
+### 阶段 2：执行与委派
+1. 以严格设置为 worktree 路径的工作目录运行所有子 agent，例如 `.slim/worktrees/<slug>`。
+2. 不要为轨道工作修改主检出。让构建、测试与编辑操作在轨道内部保持隔离。
+3. 按轨道追踪文件或文件夹所有权，以避免并行 agent 之间的合并冲突。
+4. 仅在用户要求提交或批准了本地检查点提交时，才在 worktree 内提交进度。
 
-### Phase 3: Integration & Validation
-Before merging or integrating the worktree branch:
-1. Apply a proportionate final-state verification plan to the changed behavior
-   and its important boundaries. Run checks required by repository or release
-   instructions.
-2. Generate and display a clear diff comparing the worktree branch to the
-   integration base branch.
-3. Ask the user for confirmation to integrate.
-4. Perform the approved integration, such as merge or cherry-pick, from the main
-   checkout or the user-approved integration checkout.
+### 阶段 3：集成与验证
+在合并或集成 worktree 分支之前：
+1. 对已改变的行为及其重要边界应用一份相称的最终状态验证计划。运行仓库或发布说明要求的检查。
+2. 生成并展示一份清晰的 diff，比较 worktree 分支与集成基础分支。
+3. 请求用户确认以进行集成。
+4. 从主检出或用户批准的集成检出执行已批准的集成，如 merge 或 cherry-pick。
 
-### Phase 4: Cleanup & Pruning
-1. Before cleaning the lane, ensure the managed ignore blocks follow the Ignore
-   File Setup rules above.
-2. Ensure all changes are safely merged or archived.
-3. Confirm the worktree has no uncommitted changes.
-4. Request user approval to remove the worktree.
-5. Safely remove the worktree using:
+### 阶段 4：清理与剪除
+1. 在清理轨道之前，确保受管理的忽略块遵循上面的「忽略文件设置」规则。
+2. 确保所有改动都已安全合并或归档。
+3. 确认 worktree 没有未提交的改动。
+4. 请求用户批准移除该 worktree。
+5. 使用以下命令安全地移除 worktree：
    ```bash
    git worktree remove .slim/worktrees/<slug>
    ```
-6. Update `.slim/worktrees.json` to mark the lane as `archived` or remove it.
+6. 更新 `.slim/worktrees.json` 将该轨道标记为 `archived` 或移除它。
 
 ---
 
-## When to Use vs. Not Use
+## 何时使用 vs. 不使用
 
-### Use When:
-- Performing risky or destructive refactoring that could break the active working environment.
-- Working on parallel tasks/bugfixes that require switching contexts without committing half-finished work.
-- Running independent background agents on separate branches.
-- Conducting exploratory spikes or prototyping that may be discarded.
-- Isolating third-party packages or complex upgrades.
-- Explicitly asked to use worktrees for a specific task.
+### 使用场景：
+- 执行可能有风险或破坏性的重构，可能破坏当前的活动工作环境。
+- 在并行的任务/bugfix 上工作，需要在不用提交半成品的情况下切换上下文。
+- 在独立分支上运行相互独立的后台 agent。
+- 进行可能被丢弃的探索性 spike 或原型。
+- 隔离第三方包或复杂的升级。
+- 被明确要求为某个特定任务使用 worktree。
 
-### Do NOT Use When:
-- Making simple single-file changes, documentation updates, or minor bug fixes.
-- Working in a git repository that is not fully initialized or has complex multi-submodule states not supported easily by worktrees.
+### 不使用场景：
+- 做简单的单文件改动、文档更新或次要 bug 修复。
+- 在一个未完全初始化，或具有 worktree 不易支持的复杂多子模块状态，的 Git 仓库中工作。

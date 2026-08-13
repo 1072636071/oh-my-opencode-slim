@@ -1,8 +1,8 @@
 <div align="center">
   <a href="https://github.com/alvinunreal/oh-my-opencode-slim/stargazers">
-    <img src="img/v2.webp" alt="oh-my-opencode-slim V2 Release" style="border-radius: 10px;">
+    <img src="img/v2.webp" alt="omos-jx V2 Release" style="border-radius: 10px;">
   </a>
-  <h3>✨ oh-my-opencode-slim ✨</h3>
+  <h3>✨ omos-jx ✨</h3>
 
   <p><i>Seven divine beings emerged from the dawn of code, each an immortal master of their craft,<br>awaiting your command to forge order from chaos and build what was once thought impossible.</i></p>
 
@@ -24,7 +24,7 @@
 
 ## What's This Plugin
 
-oh-my-opencode-slim is an agent orchestration plugin for OpenCode. It includes a built-in team of specialized agents that can scout a codebase, look up fresh documentation, review architecture, handle UI work, and execute well-scoped implementation tasks under one orchestrator.
+omos-jx is an agent orchestration plugin for OpenCode. It includes a built-in team of specialized agents that can scout a codebase, look up fresh documentation, review architecture, handle UI work, and execute well-scoped implementation tasks under one orchestrator.
 
 The main idea is simple: instead of forcing one model to do everything, the plugin routes each part of the job to the agent best suited for it, balancing **quality, speed and cost**. The Orchestrator plans the work graph, dispatches specialists as background tasks, and reconciles their results before continuing.
 
@@ -91,21 +91,21 @@ Copy and paste this prompt to your LLM agent (Claude Code, AmpCode, Cursor, etc.
 
 
 ```
-Install and configure oh-my-opencode-slim: https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/refs/heads/master/README.md
+Install and configure omos-jx: https://raw.githubusercontent.com/alvinunreal/oh-my-opencode-slim/refs/heads/master/README.md
 ```
 
 
 ### Manual Installation
 
 ```bash
-bunx oh-my-opencode-slim@latest install
+bunx omos-jx@latest install
 ```
 
 The published CLI is a Node-compatible bundle, so `npx` works too if you don't
 have Bun installed:
 
 ```bash
-npx oh-my-opencode-slim@latest install
+npx omos-jx@latest install
 ```
 
 ### Run from Master
@@ -114,8 +114,8 @@ Use this if you want the latest code, easier bug fixes, or a local setup for
 development and contributions:
 
 ```bash
-git clone https://github.com/alvinunreal/oh-my-opencode-slim.git ~/repos/oh-my-opencode-slim
-cd ~/repos/oh-my-opencode-slim
+git clone https://github.com/alvinunreal/oh-my-opencode-slim.git ~/repos/omos-jx
+cd ~/repos/omos-jx
 bun install
 bun run build
 bun dist/cli/index.js install
@@ -126,7 +126,7 @@ The installer adds the local repo path to the `plugin` array in
 folder. To update later:
 
 ```bash
-cd ~/repos/oh-my-opencode-slim
+cd ~/repos/omos-jx
 git pull
 bun install
 bun run build
@@ -149,7 +149,7 @@ To use it with `opencode2`, add the package to your v2 config
 
 ```json
 {
-  "plugin": ["oh-my-opencode-slim@latest"]
+  "plugin": ["omos-jx@latest"]
 }
 ```
 
@@ -168,7 +168,7 @@ The installer generates both OpenAI and OpenCode Go presets, with OpenAI active 
 > Tune the models and agents for your own workflow. The defaults are only a
 > starting point; the plugin is designed for deep flexibility and customization.
 
-To make OpenCode Go active during install, run `bunx oh-my-opencode-slim@latest install --preset=opencode-go` or change the default preset name in `~/.config/opencode/oh-my-opencode-slim.json` after installation.
+To make OpenCode Go active during install, run `bunx omos-jx@latest install --preset=opencode-go` or change the default preset name in `~/.config/opencode/omos-jx.json` after installation.
 
 Then:
 
@@ -182,7 +182,7 @@ Then:
    ```bash
    opencode models --refresh
    ```
-3. **Open your plugin config** at `~/.config/opencode/oh-my-opencode-slim.json`
+3. **Open your plugin config** at `~/.config/opencode/omos-jx.json`
 
 4. **Update the models you want for each agent**
 
@@ -196,7 +196,7 @@ The default generated configuration includes both `openai` and `opencode-go` pre
 
 ```jsonc
 {
-  "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
+  "$schema": "https://unpkg.com/omos-jx@latest/omos-jx.schema.json",
   "preset": "openai",
   "presets": {
     "openai": {
@@ -613,7 +613,7 @@ updated on plugin auto-update; local customizations are preserved.
 
 > [!TIP]
 > To discard local bundled-skill customizations and receive package updates, run
-> `bunx oh-my-opencode-slim install --skills=force`. This deliberately replaces
+> `bunx omos-jx install --skills=force`. This deliberately replaces
 > installed bundled skills with the package versions.
 
 | Skill | Purpose | Default agent | How to invoke |
@@ -625,11 +625,11 @@ updated on plugin auto-update; local customizations are preserved.
 | <img src="img/skills/worktrees.webp" width="120" alt="Worktrees artifact"><br>[`worktrees`](src/skills/worktrees/SKILL.md) | Git worktrees as safe, isolated coding lanes for risky or parallel work | `orchestrator` | `work in a worktree` |
 | <img src="img/skills/clonedeps.webp" width="120" alt="Clonedeps artifact"><br>[`clonedeps`](src/skills/clonedeps/SKILL.md) | Clones dependency source locally so agents can inspect library internals | `orchestrator` | `clone dependencies` |
 | <img src="img/skills/reflect.webp" width="120" alt="Reflect artifact"><br>[`reflect`](src/skills/reflect/SKILL.md) | Turns repeated workflow friction into reusable skills, agents, or config | `orchestrator` | `/reflect` |
-| <img src="img/skills/oh-my-opencode-slim.webp" width="120" alt="oh-my-opencode-slim artifact"><br>[`oh-my-opencode-slim`](src/skills/oh-my-opencode-slim/SKILL.md) | Configures and safely improves the plugin setup itself | `orchestrator` | ask to tune your setup |
+| <img src="img/skills/omos-jx.webp" width="120" alt="omos-jx artifact"><br>[`omos-jx`](src/skills/omos-jx/SKILL.md) | Configures and safely improves the plugin setup itself | `orchestrator` | ask to tune your setup |
 
 Skill assignments are permission grants — an agent can only activate skills it
 has been given. Configure them per agent with the `skills` array in
-`~/.config/opencode/oh-my-opencode-slim.json`: an explicit list, `"*"` for
+`~/.config/opencode/omos-jx.json`: an explicit list, `"*"` for
 everything, or `"!skill-name"` to deny one.
 
 See **[Skills](docs/skills.md)** for full documentation, or browse the
@@ -655,7 +655,7 @@ During interactive install, the installer asks whether to enable Companion and
 defaults to `no`. For automation, enable it explicitly with:
 
 ```bash
-bunx oh-my-opencode-slim@latest install --companion=yes
+bunx omos-jx@latest install --companion=yes
 ```
 
 See **[Companion](docs/companion.md)** for configuration, positions, sizes, and
@@ -693,9 +693,16 @@ Use this section as a map: start with installation, then jump to features, confi
 | **[Project Customization](docs/project-local-customization.md)** | Repository-specific custom agents, prompt overrides, per-agent skills, and precedence |
 | **[Background Orchestration](docs/background-orchestration.md)** | Scheduler-first orchestrator model built around native background subagents |
 | **[Maintainer Guide](docs/maintainers.md)** | Issue triage rules, label meanings, support routing, and repo maintenance workflow |
-| **[Skills](docs/skills.md)** | Bundled skills such as `simplify`, `codemap`, `clonedeps`, `deepwork`, `verification-planning`, `reflect`, `worktrees`, and `oh-my-opencode-slim` |
+| **[Skills](docs/skills.md)** | Bundled skills such as `simplify`, `codemap`, `clonedeps`, `deepwork`, `verification-planning`, `reflect`, `worktrees`, and `omos-jx` |
 | **[MCPs](docs/mcps.md)** | `context7`, `gh_grep`, and how MCP permissions work per agent |
 | **[Tools](docs/tools.md)** | Built-in tool capabilities like `webfetch`, LSP tools, code search, and formatters |
+
+### 🌐 Localization
+
+| Doc | What it covers |
+|-----|----------------|
+| **[Localization](LOCALIZATION.md)** | The localization registry — which files have been localized (display-name / prompt / skill / tui / config / doc) and their status |
+| **[i18n zh-CN](docs/i18n/zh-CN/README.md)** | The simplified-Chinese localization reference directory — where English originals are archived for cross-referencing translations |
 
 ---
 

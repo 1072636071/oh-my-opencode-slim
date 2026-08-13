@@ -462,7 +462,7 @@ export function processImageAttachments(args: {
 
   // Only the images directory is ignored. A bare '*' (legacy plugin output)
   // ignores all of `.opencode/` — including project config
-  // (.opencode/oh-my-opencode-slim.json) and prompt overrides.
+  // (.opencode/omos-jx.json) and prompt overrides.
   ensureImagesGitignore(workDir, log);
 
   cleanupAllSessions(saveDir);

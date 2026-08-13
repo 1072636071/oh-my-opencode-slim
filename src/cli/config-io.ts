@@ -31,7 +31,7 @@ import type {
   OpenCodeConfig,
 } from './types';
 
-const PACKAGE_NAME = 'oh-my-opencode-slim';
+const PACKAGE_NAME = 'omos-jx';
 const DEFAULT_OPENCODE_AGENTS_TO_DISABLE = ['explore', 'general'] as const;
 
 function isString(value: unknown): value is string {
@@ -432,7 +432,7 @@ export function parseConfig(path: string): {
 export function writeConfig(configPath: string, config: OpenCodeConfig): void {
   if (configPath.endsWith('.jsonc')) {
     console.warn(
-      '[config-manager] Writing to .jsonc file - comments will not be preserved',
+      '[config-manager] 正在写入 .jsonc 文件 - 注释将不会被保留',
     );
   }
 
@@ -477,7 +477,7 @@ export async function addPluginToOpenCodeConfig(): Promise<ConfigMergeResult> {
 
     const pluginEntry = getPluginEntry();
 
-    // Remove existing oh-my-opencode-slim entries
+    // Remove existing omos-jx entries
     const filteredPlugins = plugins.filter(
       (plugin) => !isMatchingPluginEntry(plugin),
     );

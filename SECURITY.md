@@ -2,7 +2,7 @@
 
 ## Supported Versions
 
-We actively support and patch security issues in the following versions of `oh-my-opencode-slim`:
+We actively support and patch security issues in the following versions of `omos-jx`:
 
 | Version | Supported |
 | ------- | --------- |

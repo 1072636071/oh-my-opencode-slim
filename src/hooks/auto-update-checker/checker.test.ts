@@ -85,12 +85,12 @@ describe('auto-update-checker/checker', () => {
         (p: string) => {
           if (p.includes('opencode.json')) {
             return JSON.stringify({
-              plugin: ['file:///dev/oh-my-opencode-slim'],
+              plugin: ['file:///dev/omos-jx'],
             });
           }
           if (p.includes('package.json')) {
             return JSON.stringify({
-              name: 'oh-my-opencode-slim',
+              name: 'omos-jx',
               version: '1.2.3-dev',
             });
           }
@@ -117,7 +117,7 @@ describe('auto-update-checker/checker', () => {
       );
       const readSpy = spyOn(fs, 'readFileSync').mockReturnValue(
         JSON.stringify({
-          plugin: ['oh-my-opencode-slim'],
+          plugin: ['omos-jx'],
         }),
       );
 
@@ -127,7 +127,7 @@ describe('auto-update-checker/checker', () => {
 
       const entry = findPluginEntry('/test');
       expect(entry).not.toBeNull();
-      expect(entry?.entry).toBe('oh-my-opencode-slim');
+      expect(entry?.entry).toBe('omos-jx');
       expect(entry?.isPinned).toBe(false);
       expect(entry?.pinnedVersion).toBeNull();
 
@@ -141,7 +141,7 @@ describe('auto-update-checker/checker', () => {
       );
       const readSpy = spyOn(fs, 'readFileSync').mockReturnValue(
         JSON.stringify({
-          plugin: ['oh-my-opencode-slim@1.0.0'],
+          plugin: ['omos-jx@1.0.0'],
         }),
       );
 
@@ -165,9 +165,9 @@ describe('auto-update-checker/checker', () => {
       const readSpy = spyOn(fs, 'readFileSync').mockReturnValue(
         JSON.stringify({
           plugin: [
-            'oh-my-opencode-slim@1.2.3',
+            'omos-jx@1.2.3',
             [
-              'oh-my-opencode-slim@1.2.3',
+              'omos-jx@1.2.3',
               { __ohMyOpencodeSlimManagedByInstaller: true },
             ],
           ],
@@ -185,7 +185,7 @@ describe('auto-update-checker/checker', () => {
         JSON.stringify({
           plugin: [
             [
-              'oh-my-opencode-slim@1.2.3',
+              'omos-jx@1.2.3',
               { __ohMyOpencodeSlimManagedByInstaller: true },
             ],
           ],
@@ -209,15 +209,15 @@ describe('auto-update-checker/checker', () => {
           `{
   // preserve this comment
   "note": "{ [ ] }",
-  "other": { "plugin": [["oh-my-opencode-slim@0.1.0", { "__ohMyOpencodeSlimManagedByInstaller": true }]] },
-  "plugin": [["oh-my-opencode-slim@0.2.0", { "__ohMyOpencodeSlimManagedByInstaller": true }]],
+  "other": { "plugin": [["omos-jx@0.1.0", { "__ohMyOpencodeSlimManagedByInstaller": true }]] },
+  "plugin": [["omos-jx@0.2.0", { "__ohMyOpencodeSlimManagedByInstaller": true }]],
   "plugin": [
-    [ /* tuple comment */ "oh-my-opencode-slim@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": true, "keep": "[{}]" } ],
-    ["oh-my-opencode-slim@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": false, "__ohMyOpencodeSlimManagedByInstaller": true }],
-    ["oh-my-opencode-slim@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": "true" }],
-    ["oh-my-opencode-slim\\u00401.2.3", { "__ohMyOpencodeSlimManagedByInstall\\u0065r": true }],
-    "oh-my-opencode-slim@1.2.3",
-    ["oh-my-opencode-slim@1.2.3", { "nested": { "__ohMyOpencodeSlimManagedByInstaller": true } }]
+    [ /* tuple comment */ "omos-jx@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": true, "keep": "[{}]" } ],
+    ["omos-jx@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": false, "__ohMyOpencodeSlimManagedByInstaller": true }],
+    ["omos-jx@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": "true" }],
+    ["omos-jx\\u00401.2.3", { "__ohMyOpencodeSlimManagedByInstall\\u0065r": true }],
+    "omos-jx@1.2.3",
+    ["omos-jx@1.2.3", { "nested": { "__ohMyOpencodeSlimManagedByInstaller": true } }]
   ]
 }`,
         ],
@@ -226,7 +226,7 @@ describe('auto-update-checker/checker', () => {
           JSON.stringify({
             plugin: [
               [
-                'oh-my-opencode-slim@1.2.3',
+                'omos-jx@1.2.3',
                 { __ohMyOpencodeSlimManagedByInstaller: true },
               ],
             ],
@@ -255,19 +255,19 @@ describe('auto-update-checker/checker', () => {
       process.env.OPENCODE_TUI_CONFIG = '/mock/config/tui.json';
       expect(updateInstallerManagedVersions('/project', '1.2.4')).toBe(true);
       expect(files.get('/mock/config/opencode.json')).toContain(
-        'oh-my-opencode-slim@1.2.4',
+        'omos-jx@1.2.4',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
-        '"oh-my-opencode-slim@1.2.4", { "__ohMyOpencodeSlimManagedByInstall\\u0065r": true }',
+        '"omos-jx@1.2.4", { "__ohMyOpencodeSlimManagedByInstall\\u0065r": true }',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
-        '"oh-my-opencode-slim@0.1.0", { "__ohMyOpencodeSlimManagedByInstaller": true }',
+        '"omos-jx@0.1.0", { "__ohMyOpencodeSlimManagedByInstaller": true }',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
-        '"oh-my-opencode-slim@0.2.0", { "__ohMyOpencodeSlimManagedByInstaller": true }',
+        '"omos-jx@0.2.0", { "__ohMyOpencodeSlimManagedByInstaller": true }',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
-        '"oh-my-opencode-slim@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": "true" }',
+        '"omos-jx@1.2.3", { "__ohMyOpencodeSlimManagedByInstaller": "true" }',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
         '"keep": "[{}]"',
@@ -276,7 +276,7 @@ describe('auto-update-checker/checker', () => {
         '"note": "{ [ ] }"',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
-        'oh-my-opencode-slim@1.2.3',
+        'omos-jx@1.2.3',
       );
       expect(files.get('/mock/config/opencode.json')).toContain(
         '"nested": { "__ohMyOpencodeSlimManagedByInstaller": true }',
@@ -285,7 +285,7 @@ describe('auto-update-checker/checker', () => {
         '// preserve this comment',
       );
       expect(files.get('/mock/config/tui.json')).toContain(
-        'oh-my-opencode-slim@1.2.4',
+        'omos-jx@1.2.4',
       );
       if (previousTuiConfig === undefined) {
         delete process.env.OPENCODE_TUI_CONFIG;

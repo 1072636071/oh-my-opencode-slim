@@ -87,7 +87,7 @@ export function getCompanionBinaryPath(): string {
     base,
     'opencode',
     'storage',
-    'oh-my-opencode-slim',
+    'omos-jx',
     'bin',
     platform() === 'win32'
       ? 'oh-my-opencode-slim-companion.exe'

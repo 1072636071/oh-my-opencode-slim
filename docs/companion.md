@@ -4,7 +4,7 @@ The desktop companion app provides a floating status overlay showing running and
 
 ## How to Enable in Configuration
 
-You can enable the companion by adding a `companion` section to your setting configuration file (`~/.config/opencode/oh-my-opencode-slim.json` or `.opencode/oh-my-opencode-slim.json`):
+You can enable the companion by adding a `companion` section to your setting configuration file (`~/.config/opencode/omos-jx.json` or `.opencode/omos-jx.json`):
 
 ```jsonc
 {
@@ -84,7 +84,7 @@ plugin without Companion enabled.
 For automation, pass `--companion=yes` to install without prompting:
 
 ```bash
-bunx oh-my-opencode-slim install --companion=yes
+bunx omos-jx install --companion=yes
 ```
 
 Pass `--companion=no` to skip the native binary and omit the config block.
@@ -114,7 +114,7 @@ Companion like any other regular xdg-toplevel window. Adjust the `x`/`y` gap or
 Run diagnostics with:
 
 ```bash
-oh-my-opencode-slim doctor
+omos-jx doctor
 ```
 
 ---
@@ -124,13 +124,13 @@ oh-my-opencode-slim doctor
 The runtime looks for the companion binary at:
 
 ```text
-$XDG_DATA_HOME/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion
+$XDG_DATA_HOME/opencode/storage/omos-jx/bin/oh-my-opencode-slim-companion
 ```
 
 If `XDG_DATA_HOME` is unset, this resolves to:
 
 ```text
-~/.local/share/opencode/storage/oh-my-opencode-slim/bin/oh-my-opencode-slim-companion
+~/.local/share/opencode/storage/omos-jx/bin/oh-my-opencode-slim-companion
 ```
 
 If the binary is not located in this directory, set `companion.binaryPath` to
@@ -270,7 +270,7 @@ stay in sync.
 Once the release assets exist, users can run:
 
 ```bash
-bunx oh-my-opencode-slim@beta install --companion=yes
+bunx omos-jx@beta install --companion=yes
 ```
 
 The installer detects the user's OS/architecture, downloads the matching archive

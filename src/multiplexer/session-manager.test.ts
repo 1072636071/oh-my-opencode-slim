@@ -805,7 +805,7 @@ describe('MultiplexerSessionManager', () => {
 
     test('backfills permanentlyClosedSessions for an older shared state shape', () => {
       const key = Symbol.for(
-        'oh-my-opencode-slim.multiplexer-session-manager.state',
+        'omos-jx.multiplexer-session-manager.state',
       );
       (globalThis as Record<PropertyKey, unknown>)[key] = {
         sessions: new Map(),

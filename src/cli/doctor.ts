@@ -71,7 +71,7 @@ function checkConfigFile(
         ok: false,
         error: {
           kind: 'invalid-json',
-          message: 'Empty file is not valid JSON',
+          message: '空文件不是合法的 JSON',
         },
       };
     }
@@ -125,7 +125,7 @@ function checkConfigFile(
         ok: false,
         error: {
           kind: 'read-error',
-          message: 'File was not found while reading',
+          message: '读取时未找到文件',
         },
       };
     }
@@ -159,7 +159,7 @@ function checkPreset(
       ok: false,
       error: {
         kind: 'missing-preset',
-        message: `Preset "${presetName}" not found in config`,
+        message: `配置中未找到预设"${presetName}"`,
       },
     };
   }
@@ -205,26 +205,26 @@ export function runDoctorCheck(cwd: string): DoctorResult {
 export function formatHumanDoctorResult(result: DoctorResult): string {
   const lines: string[] = [];
 
-  lines.push(`Project: ${result.project}`);
+  lines.push(`项目：${result.project}`);
   lines.push('');
 
   for (const config of result.configs) {
     if (config.path === null) {
-      lines.push(`[${config.scope}] No config file found`);
+      lines.push(`[${config.scope}] 未找到配置文件`);
     } else {
       const status = config.ok ? '✓' : '✗';
       lines.push(`[${config.scope}] ${config.path} ${status}`);
 
       if (!config.ok && config.error) {
         if (config.error.kind === 'invalid-json') {
-          lines.push(`  Invalid JSON: ${config.error.message}`);
+          lines.push(`  无效 JSON：${config.error.message}`);
         } else if (config.error.kind === 'invalid-schema') {
-          lines.push('  Schema error:');
+          lines.push('  模式错误：');
           for (const line of config.error.message.split('\n')) {
             lines.push(`  ${line}`);
           }
         } else if (config.error.kind === 'read-error') {
-          lines.push(`  Read error: ${config.error.message}`);
+          lines.push(`  读取错误：${config.error.message}`);
         }
       }
     }
@@ -256,11 +256,11 @@ export function formatJsonDoctorResult(result: DoctorResult): string {
 
 export async function doctor(args: DoctorArgs): Promise<number> {
   if (args.help) {
-    console.log(`Usage: oh-my-opencode-slim doctor [OPTIONS]
+    console.log(`用法：omos-jx doctor [选项]
 
-Options:
-  --json              Print diagnostics as JSON
-  -h, --help          Show this help message`);
+选项：
+  --json              以 JSON 格式输出诊断信息
+  -h, --help          显示此帮助信息`);
     return 0;
   }
 

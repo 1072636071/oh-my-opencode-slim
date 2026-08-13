@@ -258,7 +258,7 @@ export function isInlineFailoverError(error: unknown): boolean {
 const DEDUP_WINDOW_MS = 5_000;
 const REPROMPT_DELAY_MS = 500;
 const FALLBACK_IN_PROGRESS_KEY = Symbol.for(
-  'oh-my-opencode-slim.foreground-fallback.in-progress',
+  'omos-jx.foreground-fallback.in-progress',
 );
 
 function getProcessFallbacksInProgress(): Set<string> {

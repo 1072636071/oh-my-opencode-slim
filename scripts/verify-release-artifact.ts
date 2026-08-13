@@ -17,8 +17,8 @@ const repoRoot = path.resolve(__dirname, '..');
 const distDir = path.join(repoRoot, 'dist');
 
 const suspiciousPathPatterns = [
-  /\/Users\/[^\s'"`]+(?:node_modules|oh-my-opencode-slim)[^\s'"`]*/,
-  /\/home\/[^\s'"`]+(?:node_modules|oh-my-opencode-slim)[^\s'"`]*/,
+  /\/Users\/[^\s'"`]+(?:node_modules|omos-jx)[^\s'"`]*/,
+  /\/home\/[^\s'"`]+(?:node_modules|omos-jx)[^\s'"`]*/,
 ];
 const suspiciousImportPatterns = [/from\s+["']vscode-jsonrpc\/node["']/];
 
@@ -29,7 +29,7 @@ const packagedRequiredFiles = [
   'dist/index.js',
   'dist/index.d.ts',
   'dist/cli/index.js',
-  'oh-my-opencode-slim.schema.json',
+  'omos-jx.schema.json',
   'src/companion/companion-manifest.json',
   'src/skills/simplify/SKILL.md',
   'src/skills/codemap/SKILL.md',
@@ -37,7 +37,7 @@ const packagedRequiredFiles = [
   'src/skills/deepwork/SKILL.md',
   'src/skills/verification-planning/SKILL.md',
   'src/skills/reflect/SKILL.md',
-  'src/skills/oh-my-opencode-slim/SKILL.md',
+  'src/skills/omos-jx/SKILL.md',
   'src/skills/worktrees/SKILL.md',
 ];
 
@@ -162,7 +162,7 @@ function verifyFreshInstall(tarballPath: string) {
     const installedEntry = path.join(
       installDir,
       'node_modules',
-      'oh-my-opencode-slim',
+      'omos-jx',
       'dist',
       'index.js',
     );
@@ -177,8 +177,8 @@ function verifyFreshInstall(tarballPath: string) {
     }
 
     const smokeScript = [
-      "import pkg from 'oh-my-opencode-slim';",
-      "if (pkg?.id !== 'oh-my-opencode-slim') throw new Error('default export has an unexpected plugin id');",
+      "import pkg from 'omos-jx';",
+      "if (pkg?.id !== 'omos-jx') throw new Error('default export has an unexpected plugin id');",
       "if (typeof pkg.server !== 'function') throw new Error('default export is missing a server plugin factory');",
       "if (typeof pkg.setup !== 'function') throw new Error('default export is missing a v2 setup factory');",
       "console.log('package loads');",

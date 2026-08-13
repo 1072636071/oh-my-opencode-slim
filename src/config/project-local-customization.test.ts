@@ -32,7 +32,7 @@ describe('Project-local customization - 15 core cases', () => {
 
   // Test Case 1: Project prompt root beats user prompt root
   test('1. Project prompt root beats user prompt root', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'omos-jx');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'oracle.md'), 'user-oracle');
 
@@ -40,7 +40,7 @@ describe('Project-local customization - 15 core cases', () => {
     const projectPromptDir = path.join(
       projectDir,
       '.opencode',
-      'oh-my-opencode-slim',
+      'omos-jx',
     );
     fs.mkdirSync(projectPromptDir, { recursive: true });
     fs.writeFileSync(
@@ -58,7 +58,7 @@ describe('Project-local customization - 15 core cases', () => {
     const projectPromptDir = path.join(
       projectDir,
       '.opencode',
-      'oh-my-opencode-slim',
+      'omos-jx',
     );
     const projectPresetDir = path.join(projectPromptDir, 'test-preset');
     fs.mkdirSync(projectPresetDir, { recursive: true });
@@ -81,7 +81,7 @@ describe('Project-local customization - 15 core cases', () => {
 
   // Test Case 3: User preset prompt beats user root prompt when no project prompt exists
   test('3. User preset prompt beats user root prompt when no project prompt exists', () => {
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'omos-jx');
     const userPresetDir = path.join(userDir, 'test-preset');
     fs.mkdirSync(userPresetDir, { recursive: true });
 
@@ -101,7 +101,7 @@ describe('Project-local customization - 15 core cases', () => {
     const projectPromptDir = path.join(
       projectDir,
       '.opencode',
-      'oh-my-opencode-slim',
+      'omos-jx',
     );
     fs.mkdirSync(projectPromptDir, { recursive: true });
 
@@ -151,7 +151,7 @@ describe('Project-local customization - 15 core cases', () => {
     };
 
     // User prompt file mock
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'omos-jx');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(
       path.join(userDir, 'oracle.md'),
@@ -177,7 +177,7 @@ describe('Project-local customization - 15 core cases', () => {
     };
 
     // User append file mock
-    const userDir = path.join(tempDir, 'opencode', 'oh-my-opencode-slim');
+    const userDir = path.join(tempDir, 'opencode', 'omos-jx');
     fs.mkdirSync(userDir, { recursive: true });
     fs.writeFileSync(path.join(userDir, 'oracle_append.md'), 'append content');
 
@@ -205,8 +205,10 @@ describe('Project-local customization - 15 core cases', () => {
     expect(orchestrator?.config.prompt).toContain(
       '# Project-specific routing guidance',
     );
+    // The @oracle mention in the user's orchestratorPrompt is rewritten to
+    // oracle's display name (@a博士) once display names are injected.
     expect(orchestrator?.config.prompt).toContain(
-      'Please routing to @oracle when architecture is queried.',
+      'Please routing to @a博士 when architecture is queried.',
     );
   });
 
@@ -366,14 +368,14 @@ describe('Project-local customization - 15 core cases', () => {
   // Test Case 15: Docs examples match actual precedence
   test('15. Precedence chain: project preset -> project root -> user preset -> user root', () => {
     const userDir = path.join(tempDir, 'opencode');
-    const userPromptDir = path.join(userDir, 'oh-my-opencode-slim');
+    const userPromptDir = path.join(userDir, 'omos-jx');
     const userPresetDir = path.join(userPromptDir, 'my-preset');
 
     const projectDir = path.join(tempDir, 'project');
     const projectPromptDir = path.join(
       projectDir,
       '.opencode',
-      'oh-my-opencode-slim',
+      'omos-jx',
     );
     const projectPresetDir = path.join(projectPromptDir, 'my-preset');
 

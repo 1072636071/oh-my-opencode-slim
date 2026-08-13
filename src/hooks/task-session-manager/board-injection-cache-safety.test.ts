@@ -249,7 +249,7 @@ async function runTurn(
 function summarizeInjected(messages: any[]): string[] {
   return messages.map((m) => {
     const meta = m.parts?.[0]?.metadata;
-    if (meta?.['oh-my-opencode-slim.backgroundJobBoard'] === true) {
+    if (meta?.['omos-jx.backgroundJobBoard'] === true) {
       return `BOARD(${meta.snapshotID ?? m.info.id})`;
     }
     return `${m.info.role.toUpperCase()}(${m.info.id})`;
@@ -383,7 +383,7 @@ describe('checkpoint-compatible board cache safety', () => {
     const boardMessageOf = (t: TurnResult): any =>
       (t.injected as never[]).find(
         (m: any) =>
-          m.parts?.[0]?.metadata?.['oh-my-opencode-slim.backgroundJobBoard'] ===
+          m.parts?.[0]?.metadata?.['omos-jx.backgroundJobBoard'] ===
           true,
       );
 

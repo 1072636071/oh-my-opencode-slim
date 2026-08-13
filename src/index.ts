@@ -75,14 +75,14 @@ async function appLog(
 ): Promise<void> {
   try {
     await ctx.client.app.log({
-      body: { service: 'oh-my-opencode-slim', level, message },
+      body: { service: 'omos-jx', level, message },
     });
   } catch {
     // client.app.log may deadlock or be unavailable; stderr is the
     // fallback
     const prefix =
       level === 'error' ? 'ERROR' : level === 'warn' ? 'WARN' : 'INFO';
-    console.error(`[oh-my-opencode-slim] ${prefix}: ${message}`);
+    console.error(`[omos-jx] ${prefix}: ${message}`);
   }
 }
 
@@ -565,7 +565,7 @@ export const OhMyOpenCodeLite: Plugin = async (ctx) => {
   }
 
   return {
-    name: 'oh-my-opencode-slim',
+    name: 'omos-jx',
 
     agent: agents,
 
@@ -1277,7 +1277,7 @@ export const OhMyOpenCodeLite: Plugin = async (ctx) => {
 };
 
 export default {
-  id: 'oh-my-opencode-slim',
+  id: 'omos-jx',
   server: OhMyOpenCodeLite,
   setup: createV2Setup(),
 };

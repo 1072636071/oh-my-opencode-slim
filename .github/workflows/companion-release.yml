@@ -182,6 +182,6 @@ jobs:
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" \
               --title "Companion v${VERSION}" \
-              --notes "Manual companion binary release for oh-my-opencode-slim."
+              --notes "Manual companion binary release for omos-jx."
           fi
           gh release upload "$tag" artifacts/* --clobber

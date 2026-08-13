@@ -1,5 +1,5 @@
 {
-  "name": "oh-my-opencode-slim",
+  "name": "omos-jx",
   "version": "2.2.12",
   "description": "Lightweight agent orchestration plugin for OpenCode - a slimmed-down fork of oh-my-opencode",
   "main": "dist/index.js",
@@ -18,7 +18,7 @@
     }
   },
   "bin": {
-    "oh-my-opencode-slim": "./dist/cli/index.js"
+    "omos-jx": "./dist/cli/index.js"
   },
   "type": "module",
   "license": "MIT",
@@ -45,7 +45,7 @@
     "dist",
     "src/companion/companion-manifest.json",
     "src/skills",
-    "oh-my-opencode-slim.schema.json",
+    "omos-jx.schema.json",
     "README.md",
     "README.zh-CN.md",
     "README.ja-JP.md",

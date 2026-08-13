@@ -2,6 +2,7 @@ import {
   AGENT_ALIASES,
   type AgentOverrideConfig,
   ALL_AGENT_NAMES,
+  DEFAULT_DISPLAY_NAMES,
 } from '../config';
 import type { RuntimeConfig } from '../config/runtime';
 
@@ -44,6 +45,20 @@ function getPluginOverride(
 }
 
 /**
+ * Resolve the effective display name for an internal agent: user-configured
+ * override first, else the 唐风 default (see DEFAULT_DISPLAY_NAMES). Mirrors
+ * the default application in createAgents so mention rewriting and runtime
+ * name resolution see the same display names.
+ */
+function getPluginDisplayName(
+  runtime: RuntimeConfig,
+  internalName: string,
+): string | undefined {
+  const override = getPluginOverride(runtime, internalName);
+  return override?.displayName ?? DEFAULT_DISPLAY_NAMES[internalName];
+}
+
+/**
  * Resolve a runtime-provided agent name to an internal agent name.
  *
  * Supports:
@@ -65,7 +80,7 @@ export function resolveRuntimeAgentName(
   }
 
   for (const internalName of getRuntimeAgentNames(runtime)) {
-    const displayName = getPluginOverride(runtime, internalName)?.displayName;
+    const displayName = getPluginDisplayName(runtime, internalName);
     if (!displayName) {
       continue;
     }
@@ -90,7 +105,7 @@ export function createDisplayNameMentionRewriter(
   const replacements: Array<{ regex: RegExp; internalName: string }> = [];
 
   for (const internalName of getRuntimeAgentNames(runtime)) {
-    const displayName = getPluginOverride(runtime, internalName)?.displayName;
+    const displayName = getPluginDisplayName(runtime, internalName);
     if (!displayName) {
       continue;
     }
@@ -100,9 +115,14 @@ export function createDisplayNameMentionRewriter(
       continue;
     }
 
+    // Trailing boundary uses `(?![\w])` (negative lookahead) instead of `\b`.
+    // `\b` fails after a Han char (阁 is non-\w, next space is non-\w, so no
+    // boundary). `(?![\w])` asserts the next char is not a word char, which
+    // holds for both ASCII (researcher followed by space) and Han (a内阁
+    // followed by space) display names.
     replacements.push({
       regex: new RegExp(
-        `(^|[^\\w.])@${escapeRegExp(normalizedDisplayName)}\\b`,
+        `(^|[^\\w.])@${escapeRegExp(normalizedDisplayName)}(?![\\w])`,
         'g',
       ),
       internalName,
